@@ -212,7 +212,10 @@ h1, h2, p, dl, dd { margin: 0; }
   .logo { font-size: 22px; }
   .pill { height: 40px; padding: 0 16px; font-size: 14px; }
   .pill-round { width: 40px; height: 40px; }
-  .pill:not(.pill-light) { display: none; }   /* 스튜디오 버튼은 모바일에서 숨김 */
+  .pill:not(.pill-light):not(.pill-lab) { display: none; }   /* 스튜디오 버튼만 모바일에서 숨김 (Studio Lab은 보임) */
+  .header-actions { gap: 6px; }
+  .pill-lab { padding: 0 12px; }
+  .pill { white-space: nowrap; }
   .intro { position: static; height: auto; min-height: 0; padding: 112px var(--pad) 56px; }
   .intro-title { font-size: 40px; line-height: 1.02; }
   .intro-title .br { display: none; }
@@ -292,3 +295,9 @@ h1, h2, p, dl, dd { margin: 0; }
 
 /* 카드 제목: 브랜드명 + 작은 영문명 */
 .title .en { margin-left: .35em; font-size: max(12px, .5em); font-weight: 500; letter-spacing: .02em; vertical-align: .25em; }
+
+/* 아주 작은 폰(≤360px): 헤더 버튼이 한 줄에 들어가게 */
+@media (max-width: 360px) {
+  .pill { padding: 0 11px; font-size: 13px; }
+  .pill-round { width: 36px; height: 36px; }
+}
