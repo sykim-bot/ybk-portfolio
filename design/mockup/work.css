@@ -347,3 +347,59 @@
 
 /* 대표 이미지 위 떠오르는 비눗방울 */
 .hero-bubbles { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; container-type: size; }
+
+/* 작가 소개 카드 (갤러리 04) — artist.js */
+.g.artist { container-type: inline-size; background: #fff; color: #555; text-align: left; }
+.g.artist .at { position: absolute; inset: 0; padding: 6cqw 13cqw 6cqw 5cqw; display: grid; grid-template-rows: auto 1fr; gap: 4.5cqw; }
+.g.artist .at-label { margin: 0; color: var(--ac); font-size: 1.9cqw; font-weight: 700; letter-spacing: -.01em; }
+.g.artist .at-desc { margin: 1.2cqw 0 0; font-size: 1.15cqw; line-height: 1.6; color: #555; max-width: 60ch; }
+.g.artist .at-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8cqw; align-content: start; }
+.g.artist .at-grid li { position: relative; aspect-ratio: 16 / 9; background: #F6EEF0; overflow: hidden; display: grid; place-items: center; }
+.g.artist .at-grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.g.artist .at-grid span { padding: 0 1cqw; font-size: .95cqw; color: #B07A89; text-align: center; }
+.g.artist .at-grid img + span { display: none; }
+.g.artist .at-side { position: absolute; top: 6cqw; right: 4.5cqw; margin: 0; writing-mode: vertical-rl; display: flex; align-items: center; gap: 1cqw; color: var(--ac); }
+.g.artist .at-side b { font-size: 2.4cqw; font-weight: 700; letter-spacing: .1em; }
+.g.artist .at-side i { font-style: normal; font-size: 1.6cqw; color: #333; }
+.g.artist .at-side span { font-size: 1.5cqw; color: #8A8A8A; letter-spacing: .08em; }
+.g.artist .at-foot { position: absolute; right: 4.5cqw; bottom: 4.5cqw; font-size: 1.05cqw; color: var(--ac); text-decoration: none; }
+.g.artist .at-foot:hover { text-decoration: underline; }
+@media (max-width: 700px) {
+  .g.artist { aspect-ratio: auto; }
+  .g.artist .at { position: relative; padding: 7cqw 16cqw 14cqw 6cqw; }
+  .g.artist .at-label { font-size: 5cqw; } .g.artist .at-desc { font-size: 3.4cqw; }
+  .g.artist .at-grid { grid-template-columns: repeat(2, 1fr); gap: 3cqw; } .g.artist .at-grid span { font-size: 2.8cqw; }
+  .g.artist .at-side b { font-size: 6cqw; } .g.artist .at-side i { font-size: 4cqw; } .g.artist .at-side span { font-size: 3.6cqw; }
+  .g.artist .at-foot { font-size: 3.2cqw; }
+}
+
+/* 그림 칸: 연회색 바탕 + 그림 전체 보이기 (row3: 'pair') */
+.g.g-art { background: #FBE6EE; }
+.g.g-art .slot-media { object-fit: contain; object-position: 50% 100%; padding: 7% 6% 0; box-sizing: border-box; } /* 그림 아래 잘린 선을 칸 바닥에 붙여 떠 보이지 않게 */
+
+/* 대표 이미지 반짝이 (heroSparkle) — 사뮤르 */
+.hero-sparkle { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; container-type: size; }
+.hs-star { position: absolute; width: calc(22px * var(--z)); aspect-ratio: 1; translate: -50% -50%;
+  background: radial-gradient(circle, #fff 0 18%, rgba(255,255,255,.0) 60%), #fff;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  filter: drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,180,220,.8));
+  opacity: 0; animation: hsTwinkle var(--d) ease-in-out var(--o) infinite; }
+@keyframes hsTwinkle { 0%, 100% { opacity: 0; scale: .2; rotate: 0deg; } 45% { opacity: 1; scale: 1; rotate: 45deg; } 60% { opacity: .85; scale: .85; } }
+.hs-dust { position: absolute; bottom: -4%; width: calc(7px * var(--z)); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 35%, rgba(255,220,240,.0) 70%);
+  box-shadow: 0 0 8px 2px rgba(255,255,255,.55);
+  animation: hsRise var(--d) linear var(--o) infinite; }
+@keyframes hsRise { 0% { translate: 0 0; opacity: 0; } 10% { opacity: .9; } 85% { opacity: .7; } 100% { translate: var(--x) -110cqh; opacity: 0; } }
+.hs-glow { position: absolute; left: 50%; top: 50%; width: 46cqmin; aspect-ratio: 1; translate: -50% -48%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.55), rgba(255,200,230,.25) 45%, transparent 70%);
+  mix-blend-mode: screen; animation: hsGlow 3.6s ease-in-out infinite; }
+@keyframes hsGlow { 0%, 100% { opacity: .35; scale: .92; } 50% { opacity: .85; scale: 1.06; } }
+.hs-shine { position: absolute; left: 50%; top: 50%; width: 34cqmin; height: 24cqmin; translate: -50% -50%;
+  -webkit-mask: radial-gradient(ellipse at center, #000 55%, transparent 72%); mask: radial-gradient(ellipse at center, #000 55%, transparent 72%); overflow: hidden; }
+.hs-shine::before { content: ""; position: absolute; top: -50%; bottom: -50%; width: 30%; left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.75) 50%, transparent); mix-blend-mode: soft-light;
+  rotate: 18deg; animation: hsSweep 4.5s ease-in-out 1s infinite; }
+@keyframes hsSweep { 0% { left: -60%; } 40%, 100% { left: 140%; } }
+@media (prefers-reduced-motion: reduce) {
+  .hs-star { animation: none; opacity: .8; } .hs-dust, .hs-shine { display: none; } .hs-glow { animation: none; opacity: .5; }
+}

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="styles.css?v=12150308">
-<link rel="stylesheet" href="work.css?v=12150308">
+<link rel="stylesheet" href="styles.css?v=12150401">
+<link rel="stylesheet" href="work.css?v=12150401">
 </head>
 <body>
 
@@ -56,7 +56,7 @@
       </a></li>
       <li class="card"><a href="work.html?id=03" data-transition>
         <div class="card-img ph" style="--tone:#E0899F"><span class="ph-no">03</span><span class="ph-what">사뮤르 원통 패키지 (아치 연출컷)</span><span class="ph-spec">세로 3:5 · 1200×2000px</span><span class="ph-warn">WEJI 게재 동의 필요</span></div>
-        <div class="meta"><p class="tags"><span>Package</span><span>Art Collab</span></p>
+        <div class="meta"><p class="tags"><span>Package</span><span>Art Collab</span><span>Web</span><span>Animation</span></p>
         <h2 class="title"><b>사뮤르 × WEJI</b> <span class="en">SAMURE × WEJI</span></h2></div>
       </a></li>
       <li class="card" data-badge="Update"><a href="work.html?id=04" data-transition>
@@ -141,9 +141,10 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="img-slots.js?v=12150308"></script>
-<script src="logo-motion.js?v=12150308"></script>
-<script src="pooh-motion.js?v=12150308"></script>
+<script src="img-slots.js?v=12150401"></script>
+<script src="logo-motion.js?v=12150401"></script>
+<script src="pooh-motion.js?v=12150401"></script>
+<script src="samure-fx.js?v=12150401"></script>
 <script>
   const wall = document.querySelector('.wall');
   // 01 아케이 카드: 상세 페이지 릴과 같은 로고 모션
@@ -152,6 +153,8 @@
   // 02 푸러블 카드: 상세 대표 이미지(로고) + 떠오르는 비눗방울
   const poohCard = wall.querySelector('a[href="work.html?id=02"] .card-img');
   if (poohCard && window.mountPoohHero) { poohCard.classList.remove('ph'); mountPoohHero(poohCard, '02', '푸러블 로고와 떠오르는 비눗방울', 'card.jpg'); }
+  const samureCard = document.querySelector('a[href="work.html?id=03"] .card-img');
+  if (samureCard && window.mountSamureHero) mountSamureHero(samureCard, '03', '사뮤르 하트 로고와 반짝이', 'card.jpg');
   const cards = [...wall.querySelectorAll('.card')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let cols = 0;

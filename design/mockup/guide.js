@@ -45,6 +45,27 @@
         { name: 'Cream', hex: 'FFF7F0', fg: '#111', grow: .9, line: true },
       ],
     },
+    '03': {
+      name: 'SAMURE', bg: '#FBE6EE',
+      // 로고: 하트 엠블럼·워드마크(받은 로고 파일), 캐릭터(WEJI 일러스트)
+      logos: [
+        { label: 'Emblem', img: '../../assets/work/03/guide-heart.png', bg: '#FFFFFF', fit: 'auto 185%', pos: '50% 52%' },
+        { label: 'Wordmark', img: '../../assets/work/03/guide-wordmark.png', bg: '#FFFFFF', fit: '88% auto' },
+        { label: 'Character', img: '../../assets/work/03/g05.png', bg: '#FFFFFF', fit: 'auto 100%', pos: 'center bottom' },
+      ],
+      font: {
+        family: 'Cinzel', kind: 'Serif Font', css: '"Cinzel", "Times New Roman", serif', stretch: '100%', color: '#DE598C',
+        role: 'Display Font', weights: [['Regular', 400], ['SemiBold', 600], ['Bold', 700]],
+        desc: '<b>Cinzel</b> 비석에 새긴 듯한 대문자 세리프가 사뮤르 로고의 고전적인 인상과 맞닿는 영문 디스플레이 서체. <b>한글은 Pretendard</b>로 담백하게 받쳐 줍니다.',
+      },
+      colors: [
+        { name: 'Samure Pink', hex: 'DE598C', fg: '#fff', grow: 1.6 },
+        { name: 'Rose Red', hex: 'C9364F', fg: '#fff', grow: 1.3 },
+        { name: 'Antique Gold', hex: 'C9A063', fg: '#3B2418', grow: 1 },
+        { name: 'Tag Lime', hex: 'D4F03C', fg: '#2F3A05', grow: .9 },  // 리유저블백 하트 택 색 (사진에서 뽑음)
+        { name: 'White', hex: 'FFFFFF', fg: '#111', grow: .9, line: true },
+      ],
+    },
   };
 
   window.mountGuide = function (el, id) {
@@ -59,7 +80,7 @@
       <div class="gd" aria-hidden="true">
         <section class="gd-font">
           <span class="gd-pill">Font</span>
-          <div class="gd-meta"><p>Aa<br>Sans Serif Font</p><p>${g.font.role}<br>${g.font.weights.map(([n, w]) => `<span style="font-family:${g.font.css.replace(/"/g, '&quot;')};font-stretch:${g.font.stretch};font-weight:${w}">${n}</span>`).join(' ')}</p></div>
+          <div class="gd-meta"><p>Aa<br>${g.font.kind || 'Sans Serif Font'}</p><p>${g.font.role}<br>${g.font.weights.map(([n, w]) => `<span style="font-family:${g.font.css.replace(/"/g, '&quot;')};font-stretch:${g.font.stretch};font-weight:${w}">${n}</span>`).join(' ')}</p></div>
           <p class="gd-type" style="font-family:${g.font.css.replace(/"/g, '&quot;')};font-stretch:${g.font.stretch}${g.font.color ? ';color:' + g.font.color : ''}">${g.font.family}</p>
           <p class="gd-desc">${g.font.desc}</p>
         </section>

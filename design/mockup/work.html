@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700&family=Archivo:wdth,wght@125,700;125,800;125,900&family=Fredoka:wght@500;600;700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700&family=Archivo:wdth,wght@125,700;125,800;125,900&family=Fredoka:wght@500;600;700&family=Cinzel:wght@400;600;700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="styles.css?v=12150308">
-<link rel="stylesheet" href="work.css?v=12150308">
+<link rel="stylesheet" href="styles.css?v=12150401">
+<link rel="stylesheet" href="work.css?v=12150401">
 </head>
 <body class="work-page">
 
@@ -133,12 +133,14 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="work-data.js?v=12150308"></script>
-<script src="img-slots.js?v=12150308"></script>
-<script src="reel.js?v=12150308"></script>
-<script src="guide.js?v=12150308"></script>
-<script src="pooh-motion.js?v=12150308"></script>
-<script src="logo-motion.js?v=12150308"></script>
+<script src="work-data.js?v=12150401"></script>
+<script src="img-slots.js?v=12150401"></script>
+<script src="reel.js?v=12150401"></script>
+<script src="guide.js?v=12150401"></script>
+<script src="artist.js?v=12150401"></script>
+<script src="pooh-motion.js?v=12150401"></script>
+<script src="samure-fx.js?v=12150401"></script>
+<script src="logo-motion.js?v=12150401"></script>
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const id = new URLSearchParams(location.search).get('id') || '01';
@@ -173,6 +175,8 @@
       }).join('') + '</div>';
       document.querySelector('.hero').appendChild(hb);
     }
+    // 대표 이미지 위 반짝이 (사뮤르) — samure-fx.js
+    if (ok && w.heroSparkle && window.addSparkle) addSparkle(document.querySelector('.hero'), 26);
     if (!m || m.tagName !== 'IMG') return;
     // 사진 위·아래 가장자리 평균색을 뽑아, 세로 화면에서 남는 공간을 이음새 없이 채움
     const edge = () => {
@@ -243,6 +247,19 @@
     row.innerHTML = ['s1', 's2'].map((n, k) => `<figure class="g g-4x5 ph-light" data-slot="${n}"><span>슬라이드 ${k + 1} · 세로 4:5</span></figure>`).join('');
     wrap.replaceWith(row);
   }
+  // 작업별 틀 바꾸기: 05~07 정사각 세 칸 → 정사각 두 칸 (05, 06) · 연회색 바탕에 그림 전체가 보이게
+  if (w.row3 === 'pair') {
+    const rows = [...document.querySelectorAll('.gallery-rest > .g-3')], r3 = rows[rows.length - 1];
+    r3.className = 'g-row g-2';
+    r3.innerHTML = ['g05', 'g06'].map((n, k) => `<figure class="g g-sq ph-light g-art" data-slot="${n}"><span>0${k + 5} · 정사각</span></figure>`).join('');
+  }
+  // 작업별 틀 바꾸기: 큰 슬라이드 → 넘기지 않는 고정 세 칸 (세로 3:4, 슬라이드 1·2·3)
+  if (w.bigSlider === 'fixed3') {
+    const wrap = document.querySelector('.g-slider:not(.g-slider-3)').closest('.g-slider-wrap');
+    const row = document.createElement('div'); row.className = 'g-row g-3';
+    row.innerHTML = ['s1', 's2', 's3'].map((n, k) => `<figure class="g g-3x4 ph-light" data-slot="${n}"><span>슬라이드 ${k + 1} · 세로 3:4</span></figure>`).join('');
+    wrap.replaceWith(row);
+  }
   // 작업별 틀 바꾸기: 05~07 정사각 줄 → 오른쪽으로 넘기는 정사각 슬라이드 (세 장씩 보임)
   if (w.row3 && w.row3.slides) {
     const rows = [...document.querySelectorAll('.gallery-rest > .g-3')], r3 = rows[rows.length - 1];
@@ -259,6 +276,7 @@
     if (slot === 'g01' && window.mountPoohMotion && mountPoohMotion(el, w.id)) { /* 캐릭터 모션 */ }
     else if (slot === 'g01') mountReel(el, w.id).then(ok => { if (!ok) fillSlot(el, w.id, slot, `${w.title} ${slot}`); });
     else if (slot === 'guide' && window.mountGuide && mountGuide(el, w.id)) { /* 브랜드 가이드 카드 */ }
+    else if (slot === 'g04' && window.mountArtist && mountArtist(el, w.id)) { /* 작가 소개 카드 */ }
     else if (slot === 'g04' && !w.guideAfter && window.mountGuide && mountGuide(el, w.id)) { /* 브랜드 가이드 카드 */ }
     else fillSlot(el, w.id, slot, `${w.title} ${slot}`);
   });
@@ -277,6 +295,7 @@
     // 홈 카드와 같은 모습·호버: 01은 로고 모션, 02는 로고 + 떠오르는 비눗방울
     if (r.id === '01' && window.mountLogoMotion) mountLogoMotion(ci);
     else if (r.id === '02' && window.mountPoohHero) { ci.classList.remove('ph'); mountPoohHero(ci, '02', r.title, 'card.jpg'); }
+    else if (r.id === '03' && window.mountSamureHero) mountSamureHero(ci, '03', r.title, 'card.jpg');
     else fillSlot(ci, r.id, 'card', r.title);
   });
 
