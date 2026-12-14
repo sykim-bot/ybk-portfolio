@@ -301,3 +301,11 @@ h1, h2, p, dl, dd { margin: 0; }
   .pill { padding: 0 11px; font-size: 13px; }
   .pill-round { width: 36px; height: 36px; }
 }
+/* 줄바꿈 기본 규칙: 한글은 단어(어절) 단위로만 끊고, 마지막 줄에 한 단어만 덩그러니 남지 않게 다듬음.
+   너무 긴 영문 단어·주소만 예외로 칸 안에서 끊음 */
+body { word-break: keep-all; overflow-wrap: break-word; }
+h1, h2, h3, h4, p, li, dd, dt, figcaption, blockquote { text-wrap: pretty; }
+/* 폰: PC용으로 넣어 둔 강제 줄바꿈(<br>)은 빼고, 화면 폭에 맞춰 단어 단위로 자연스럽게 흐르게 */
+@media (max-width: 640px) {
+  .w-lead br, .w-body br, .w-credits br, .dp-desc br, .pp-desc br, .gd-desc br { display: none; }
+}
