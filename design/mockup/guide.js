@@ -49,7 +49,7 @@
       name: 'SAMURE', bg: '#FBE6EE',
       // 로고: 하트 엠블럼·워드마크(받은 로고 파일), 캐릭터(WEJI 일러스트)
       logos: [
-        { label: 'Emblem', img: '../../assets/work/03/guide-heart.png', bg: '#FFFFFF', fit: 'auto 185%', pos: '50% 52%' },
+        { label: 'Emblem', img: '../../assets/work/03/guide-heart.png', bg: '#FFFFFF', fit: 'auto 78%', pos: '50% 60%' },
         { label: 'Wordmark', img: '../../assets/work/03/guide-wordmark.png', bg: '#FFFFFF', fit: '88% auto' },
         { label: 'Character', img: '../../assets/work/03/g05.png', bg: '#FFFFFF', fit: 'auto 100%', pos: 'center bottom' },
       ],

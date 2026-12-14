@@ -403,3 +403,5 @@
 @media (prefers-reduced-motion: reduce) {
   .hs-star { animation: none; opacity: .8; } .hs-dust, .hs-shine { display: none; } .hs-glow { animation: none; opacity: .5; }
 }
+/* 세로 대표 컷이 있는 작업(heroPortrait): 모바일에서도 화면을 꽉 채움 */
+@media (max-aspect-ratio: 1/1) { .hero.hero-portrait .slot-media { object-fit: cover; } }
