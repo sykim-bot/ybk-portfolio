@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700&family=Archivo:wdth,wght@125,700;125,800;125,900&family=Fredoka:wght@500;600;700&family=Cinzel:wght@400;600;700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="styles.css?v=12150436">
-<link rel="stylesheet" href="work.css?v=12150436">
+<link rel="stylesheet" href="styles.css?v=12150444">
+<link rel="stylesheet" href="work.css?v=12150444">
 </head>
 <body class="work-page">
 
@@ -132,14 +132,14 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="work-data.js?v=12150436"></script>
-<script src="img-slots.js?v=12150436"></script>
-<script src="reel.js?v=12150436"></script>
-<script src="guide.js?v=12150436"></script>
-<script src="artist.js?v=12150436"></script>
-<script src="pooh-motion.js?v=12150436"></script>
-<script src="samure-fx.js?v=12150436"></script>
-<script src="logo-motion.js?v=12150436"></script>
+<script src="work-data.js?v=12150444"></script>
+<script src="img-slots.js?v=12150444"></script>
+<script src="reel.js?v=12150444"></script>
+<script src="guide.js?v=12150444"></script>
+<script src="artist.js?v=12150444"></script>
+<script src="pooh-motion.js?v=12150444"></script>
+<script src="samure-fx.js?v=12150444"></script>
+<script src="logo-motion.js?v=12150444"></script>
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const id = new URLSearchParams(location.search).get('id') || '01';
@@ -179,7 +179,7 @@
       document.querySelector('.hero').appendChild(hb);
     }
     // 대표 이미지 위 반짝이 (사뮤르) — samure-fx.js
-    if (ok && w.heroSparkle && window.addSparkle) addSparkle(document.querySelector('.hero'), 26);
+    if (ok && w.heroSparkle && window.addSparkle) addSparkle(document.querySelector('.hero'), matchMedia('(max-aspect-ratio: 1/1)').matches ? 11 : 26);  // 폰(세로 화면)은 화면이 좁아 반짝이를 절반 이하로
     // 세로 화면(모바일): 가로 대표 이미지 대신 세로 3:5 컷(card.jpg, 없으면 그대로)으로 화면을 꽉 채움 — 모든 작업 공통
     if (m && m.tagName === 'IMG') {
       // 모바일 전용 컷(hero-m.jpg: 로고를 더 줄인 버전)이 있으면 그걸, 없으면 card.jpg
