@@ -405,3 +405,11 @@
 /* 세로 화면: 세로 대표 컷으로 바뀔 때까지 가로 사진을 숨김(작은 가로 사진이 잠깐 보이는 현상 방지) */
 .hero .slot-media { transition: opacity .35s ease; }
 .hero.hero-hold .slot-media { opacity: 0; }
+/* 폰·태블릿(터치 화면): 자동으로 흐르는 사진 줄을 손가락으로 넘기게. 한 장씩 딱 맞게 멈추고, 끝없이 이어 붙인 복제본은 숨김 */
+@media (hover: none) and (pointer: coarse) {
+  .g-roll { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .g-roll::-webkit-scrollbar { display: none; }
+  .g-roll-track { animation: none; }
+  .g-roll-track > .g { scroll-snap-align: start; }
+  .g-roll-track > [aria-hidden="true"] { display: none; }
+}
