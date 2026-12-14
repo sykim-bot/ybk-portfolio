@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700&family=Archivo:wdth,wght@125,700;125,800;125,900&family=Fredoka:wght@500;600;700&family=Cinzel:wght@400;600;700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="styles.css?v=12150529">
-<link rel="stylesheet" href="work.css?v=12150529">
+<link rel="stylesheet" href="styles.css?v=12150543">
+<link rel="stylesheet" href="work.css?v=12150543">
 </head>
 <body class="work-page">
 
@@ -132,14 +132,14 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="work-data.js?v=12150529"></script>
-<script src="img-slots.js?v=12150529"></script>
-<script src="reel.js?v=12150529"></script>
-<script src="guide.js?v=12150529"></script>
-<script src="artist.js?v=12150529"></script>
-<script src="pooh-motion.js?v=12150529"></script>
-<script src="samure-fx.js?v=12150529"></script>
-<script src="logo-motion.js?v=12150529"></script>
+<script src="work-data.js?v=12150543"></script>
+<script src="img-slots.js?v=12150543"></script>
+<script src="reel.js?v=12150543"></script>
+<script src="guide.js?v=12150543"></script>
+<script src="artist.js?v=12150543"></script>
+<script src="pooh-motion.js?v=12150543"></script>
+<script src="samure-fx.js?v=12150543"></script>
+<script src="logo-motion.js?v=12150543"></script>
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const id = new URLSearchParams(location.search).get('id') || '01';
@@ -249,7 +249,14 @@
   // 작업별 상세페이지 (폰 화면 안 이미지·제품명·배경색)
   if (w.detail) {
     const d = w.detail, dp = document.querySelector('.dp'), scr = dp.querySelector('.dp-screen');
-    scr.innerHTML = Array.from({ length: d.n }, (_, k) => `<img src="../../assets/work/${w.id}/detail/${String(k + 1).padStart(2, '0')}.${d.ext}" alt="" loading="lazy" decoding="async">`).join('');
+    scr.innerHTML = Array.from({ length: d.n }, (_, k) => `<img data-src="../../assets/work/${w.id}/detail/${String(k + 1).padStart(2, '0')}.${d.ext}" alt="" decoding="async">`).join('');
+    // 폰 화면 안(안쪽 스크롤 칸)의 lazy 이미지는 아이폰 사파리·카톡에서 안 불러와질 때가 있어서,
+    // 섹션이 화면 가까이 오면 상세 이미지를 전부 직접 불러옴
+    const loadDp = () => scr.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadDp(); io.disconnect(); } }, { rootMargin: '800px 0px' });
+      io.observe(dp);
+    } else loadDp();
     scr.setAttribute('aria-label', `${d.product} 상세페이지 (스크롤해서 보기)`);
     dp.querySelector('.dp-product').innerHTML = `<span>Product</span>${d.product}`;
     if (d.bg) dp.style.background = d.bg;
@@ -367,6 +374,21 @@
       if (dpS.scrollTop > 40) dp.classList.add('is-scrolled');
     }, { passive: true });
   }
+  // 폰에서 강제 줄바꿈을 숨길 때 앞뒤 단어가 붙지 않도록 <br> 앞에 띄어쓰기를 하나 넣어 둠 (PC 모양은 그대로)
+  document.querySelectorAll('.w-lead br, .w-body br, .w-credits br, .dp-desc br, .pp-desc br, .gd-desc br').forEach(b => {
+    const p = b.previousSibling;
+    if (!(p && p.nodeType === 3 && /\s$/.test(p.textContent))) b.before(' ');
+  });
+  // 한 글자 단어(예: '곰')가 줄 끝에 혼자 남지 않게 다음 단어와 붙여 둠 (줄바꿈 전 띄어쓰기 → 붙는 띄어쓰기)
+  document.querySelectorAll('.w-lead, .w-body, .dp-desc, .pp-desc, .gd-desc').forEach(el => {
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let prev = ' ';  // 앞 글자(태그를 건너서도 이어서 봄): 띄어쓰기 뒤에 온 한 글자만 진짜 한 글자 단어
+    for (let n; (n = tw.nextNode());) {
+      const t = n.textContent;
+      n.textContent = t.replace(/([가-힣]) (?=\S)/g, (m, c, i) => /\s/.test(i ? t[i - 1] : prev) ? c + '\u00A0' : m);
+      if (t) prev = t[t.length - 1];
+    }
+  });
 </script>
 </body>
 </html>

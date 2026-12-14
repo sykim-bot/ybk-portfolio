@@ -10,7 +10,7 @@ window.WORKS = [
     roll: { n: 6, contain: true }, guideAfter: 'g04',
     popup: { pill: 'Pop-up', title: '세탁실을 그대로 옮겨 온 팝업 부스', desc: '서울디자인페스티벌에 차린 푸러블 부스. 깅엄 체크 벽과 세탁기 창, 빨래 바구니를 든 곰 등신대로 브랜드의 세탁실을 공간으로 옮기고, 뽑기·팔로우 이벤트로 굿즈와 제품 체험까지 이어지게 구성했습니다.' },
     lead: '푸러블은 일상에 사랑스러운 감성을 더하는<br>세탁·리빙 브랜드입니다.<br>브랜드 고유의 <b>곰 캐릭터</b>와 <b>부드러운 파스텔 컬러</b>를 중심으로 친근하고 차별화된 비주얼 아이덴티티를 구축했습니다.',
-    body: '캐릭터, 깅엄 체크 패턴, 패키지 디자인부터 전시 공간까지 일관된 디자인 언어를 적용하여 푸러블만의 브랜드 세계관을 완성했습니다.',
+    body: '캐릭터, 비주얼 체크 패턴, 패키지 디자인부터 전시 공간까지 일관된 디자인 언어를 적용하여 푸러블만의 브랜드 세계관을 완성했습니다.',
     creditsLabel: 'PoohLovel',
     credits: 'A laundry and lifestyle brand that brings warmth and playfulness to everyday life. Through signature characters, soft pastel tones, and gingham patterns, we created a cohesive visual identity across packaging and spatial experiences.' },
   { id: '03', name: 'SAMURE × WEJI', title: '사뮤르 × WEJI', line: '받고 싶은 홍삼', tags: ['Package', 'Art Collab', 'Web', 'Animation'], accent: '#E0899F', row3: 'pair', heroBg: '#EE9CC8', heroSparkle: true, guideAfter: 'g04', bigSlider: 'fixed3', roll: { n: 6 }, detail: { n: 20, ext: 'webp', product: '사뮤르 이너뷰티 홍삼스틱', bg: '#FBE6EE', bar: '#E0899F' }, pos: { s1: '50% 60%', s2: '50% 55%', s3: '50% 88%', g09: '50% 45%', g10: '50% 55%', g11: '42% 50%', g14: '50% 55%' },
