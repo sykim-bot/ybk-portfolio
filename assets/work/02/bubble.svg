@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- 막: 가운데는 비고, 가장자리로 갈수록 빛이 맺힘 -->
+    <radialGradient id="film" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".88" stop-color="#eaf8ff" stop-opacity=".10"/>
+      <stop offset=".95" stop-color="#fff" stop-opacity=".42"/>
+      <stop offset=".985" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 아래쪽은 하늘이 비쳐 살짝 푸름 -->
+    <linearGradient id="tint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".45" stop-color="#9fdcff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5fb8ff" stop-opacity=".18"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".9"/></filter>
+    <filter id="softer" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.8"/></filter>
+  </defs>
+  <circle cx="50" cy="50" r="49.5" fill="url(#tint)"/>
+  <circle cx="50" cy="50" r="49.5" fill="url(#film)"/>
+  <!-- 창문 반사광 (왼쪽 위, 휘어진 띠) -->
+  <path d="M22 34 A32 32 0 0 1 40 17 L43 22 A26 26 0 0 0 28 37 Z" fill="#fff" opacity=".85" filter="url(#soft)"/>
+  <path d="M19 44 A33 33 0 0 1 21 38 L26 40 A27 27 0 0 0 24.5 45 Z" fill="#fff" opacity=".6" filter="url(#soft)"/>
+  <!-- 반대편 작은 반사 (오른쪽 아래 초승달) -->
+  <path d="M83 62 A35 35 0 0 1 66 82 L64 78 A30 30 0 0 0 78 61 Z" fill="#fff" opacity=".38" filter="url(#softer)"/>
+  <circle cx="33" cy="25" r="1.6" fill="#fff"/>
+</svg>

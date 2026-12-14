@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작업 — YBK Design Studio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700&family=Archivo:wdth,wght@125,700;125,800;125,900&family=Fredoka:wght@500;600;700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<link rel="stylesheet" href="styles.css?v=12150058">
+<link rel="stylesheet" href="work.css?v=12150058">
+</head>
+<body class="work-page">
+
+<!-- 페이지 들어올 때 검정 막이 위로 걷힘 (this.design 방식) -->
+<div class="curtain is-in" aria-hidden="true"></div>
+
+<p class="draft-note" role="note">시안 v2 · 상세 · 빈 칸은 사진 자리, 문구는 초안</p>
+
+<a class="back" href="index.html#work" aria-label="작업 목록으로 돌아가기"><span aria-hidden="true">←</span></a>
+
+<main>
+  <div class="stage">
+    <!-- 1. 대표 사진 : 화면 전체, 고정 -->
+    <section class="hero ph-dark" aria-label="대표 이미지">
+      <p class="hero-name" data-f="name"></p>
+      <p class="ph-guide">대표 이미지 · 가로 16:9 · 2880×1620px 이상 · 화면 전체에 깔림</p>
+    </section>
+
+    <!-- 2. 소개 패널 : 사진 위로 올라와 멈춤 -->
+    <section class="panel" aria-labelledby="work-title">
+      <div class="panel-inner">
+        <div class="panel-main">
+          <p class="w-tags" data-f="tags"></p>
+          <h1 id="work-title" class="w-lead" data-f="lead"></h1>
+          <p class="w-body" data-f="body"></p>
+        </div>
+        <p class="w-credits"><b data-f="creditsLabel">Credits</b> — <i data-f="credits">기획·디자인 <b>YBK Design Studio</b>. 촬영 <b>사내 스튜디오</b>. 문구는 초안이며 실제 참여자·파트너 이름으로 교체합니다.</i></p>
+      </div>
+    </section>
+
+    <!-- 3. 갤러리 -->
+    <div class="gallery">
+      <figure class="g g-16x9 ph-light"><span>갤러리 01 · 가로 16:9 · 영상 가능</span></figure>
+
+      <div class="gallery-rest">
+        <div class="g-row g-2">
+          <figure class="g g-4x5 ph-light"><span>02 · 세로 4:5</span></figure>
+          <figure class="g g-4x5 ph-light"><span>03 · 세로 4:5</span></figure>
+        </div>
+        <figure class="g g-4x3 ph-light"><span>04 · 가로 4:3</span></figure>
+        <div class="g-row g-3">
+          <figure class="g g-sq ph-light" style="--o: 50% 72%"><span>05 · 정사각</span></figure>
+          <figure class="g g-sq ph-light"><span>06 · 정사각</span></figure>
+          <figure class="g g-sq ph-light"><span>07 · 정사각</span></figure>
+        </div>
+
+        <div class="g-slider-wrap">
+        <div class="g-slider" tabindex="0" aria-label="가로로 넘기는 이미지 (드래그·가로 스크롤)">
+          <figure class="g g-sq ph-light" style="--o: 50% 70%"><span>슬라이드 1</span></figure>
+          <figure class="g g-sq ph-light"><span>슬라이드 2</span></figure>
+          <figure class="g g-sq ph-light"><span>슬라이드 3</span></figure>
+          <figure class="g g-sq ph-light" style="--o: 50% 75%"><span>슬라이드 4</span></figure>
+          <figure class="g g-sq ph-light"><span>슬라이드 5</span></figure>
+          <figure class="g g-sq ph-light"><span>슬라이드 6</span></figure>
+        </div>
+          <button class="g-arrow g-prev" type="button" aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="g-arrow g-next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <!-- 상세페이지: 폰 화면 안에서 직접 스크롤 -->
+        <section class="dp" aria-labelledby="dp-title">
+          <div class="dp-text">
+            <span class="dp-pill">Detail Page</span>
+            <h2 id="dp-title" class="dp-title">기획부터 디자인까지,<br>상세페이지 원스톱</h2>
+            <p class="dp-desc">제품의 강점을 찾는 기획과 구성부터 카피, 촬영, 디자인까지 한 팀에서 끝까지 완성합니다. 브랜드의 톤이 판매 화면 마지막까지 흐트러지지 않도록. 화면 안을 스크롤해 끝까지 볼 수 있어요.</p>
+            <p class="dp-product"><span>Product</span>아케이 무브 플랭크 숄더밴드</p>
+            <div class="dp-progress" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="dp-phone">
+            <div class="dp-island" aria-hidden="true"></div>
+            <div class="dp-screen" tabindex="0" aria-label="아케이 무브 플랭크 숄더밴드 상세페이지 (스크롤해서 보기)">
+                <img src="../../assets/work/01/detail/01.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/02.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/03.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/04.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/05.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/06.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/07.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/08.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/09.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/10.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/11.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/12.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/13.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/14.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/15.jpg" alt="" loading="lazy" decoding="async">
+                <img src="../../assets/work/01/detail/16.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            <p class="dp-hint" aria-hidden="true"><span>Scroll</span></p>
+          </div>
+        </section>
+        <div class="g-roll" aria-label="자동으로 흐르는 제품 사진 7장 (마우스를 올리면 멈춤)">
+          <div class="g-roll-track">
+          <figure class="g g-sq ph-light" data-slot="g09"><span>09 · 정사각</span></figure>
+          <figure class="g g-sq ph-light" data-slot="g10" style="--o: 50% 88%"><span>10 · 정사각</span></figure>
+          <figure class="g g-sq ph-light" data-slot="g11" style="--o: 50% 78%"><span>11 · 정사각</span></figure>
+          <figure class="g g-sq ph-light" data-slot="g12"><span>12 · 정사각</span></figure>
+          <figure class="g g-sq ph-light" data-slot="g13"><span>13 · 정사각</span></figure>
+          <figure class="g g-sq ph-light" data-slot="g14" style="--o: 50% 66%"><span>14 · 정사각</span></figure>
+          <figure class="g g-sq ph-light" data-slot="g15"><span>15 · 정사각</span></figure>
+          </div>
+        </div>
+
+
+        <!-- 4. 다른 작업 -->
+        <section class="related" aria-labelledby="related-title">
+          <div class="related-head">
+            <h2 id="related-title">다른 작업</h2>
+            <a class="return" href="index.html#work">홈으로</a>
+          </div>
+          <ul class="related-list"></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 마무리 -->
+  <section class="closing w-closing" aria-label="협업 문의">
+    <a class="closing-link" href="index.html#contact">다음 콜라보, <em class="serif">같이</em> 만들어요<span class="arrow" aria-hidden="true">↗</span></a>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>©2026 <b>YBK Design Studio</b></p>
+  <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
+</footer>
+
+<script src="work-data.js?v=12150058"></script>
+<script src="img-slots.js?v=12150058"></script>
+<script src="reel.js?v=12150058"></script>
+<script src="guide.js?v=12150058"></script>
+<script src="pooh-motion.js?v=12150058"></script>
+<script src="logo-motion.js?v=12150058"></script>
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const id = new URLSearchParams(location.search).get('id') || '01';
+  const i = Math.max(0, WORKS.findIndex(w => w.id === id));
+  const w = WORKS[i];
+
+  document.title = `${w.title} — YBK Design Studio`;
+  document.body.style.setProperty('--accent', w.accent);
+  document.querySelector('[data-f="name"]').textContent = w.name;
+  document.querySelector('[data-f="tags"]').innerHTML = w.tags.map(t => `<span>${t}</span>`).join('');
+  document.querySelector('[data-f="lead"]').innerHTML = w.lead;
+  document.querySelector('[data-f="body"]').textContent = w.body;
+  if (w.credits) document.querySelector('[data-f="credits"]').innerHTML = w.credits;
+  if (w.creditsLabel) document.querySelector('[data-f="creditsLabel"]').textContent = w.creditsLabel;
+  if (w.panelBg) document.querySelector('.panel').style.background = w.panelBg;
+
+  // 사진 채우기: 폴더에 있는 파일만 빈 칸을 대신함
+  // 대표 이미지 바탕색을 미리 깔아, 이미지가 뜨기 전 검은 빈 칸·이름 글자가 비치지 않게 함
+  if (w.heroBg) {
+    const h = document.querySelector('.hero');
+    h.style.background = w.heroBg; h.classList.add('hero-wait');
+    h.style.setProperty('--edge-top', w.heroBg); h.style.setProperty('--edge-bottom', w.heroBg);
+  }
+  fillSlot(document.querySelector('.hero'), w.id, 'hero', `${w.title} 대표 이미지`).then(ok => {
+    const m = ok && document.querySelector('.hero .slot-media');
+    // 대표 이미지 위로 비눗방울이 천천히 떠오름 (푸러블 갤러리 01과 같은 방울)
+    if (ok && w.heroBubbles) {
+      const hb = document.createElement('div'); hb.className = 'hero-bubbles reel-stage'; hb.setAttribute('aria-hidden', 'true');
+      hb.innerHTML = '<div class="pm-bubbles">' + Array.from({ length: 10 }, (_, k) => {
+        const far = k % 3 === 0;
+        return `<i class="pm-bub${far ? ' far' : ''}" style="left:${(k * 37 + 7) % 92}%;--s:${far ? .5 + (k % 3) * .1 : .8 + (k * 7 % 5) * .18};--d:${(far ? 16 : 11) + (k * 5 % 6)}s;--o:${-((k * 2.9) % 16).toFixed(1)}s;--sw:${1.5 + k % 3}%;--sd:${3 + (k % 4) * .6}s;--rot:${k * 53}deg"><b></b></i>`;
+      }).join('') + '</div>';
+      document.querySelector('.hero').appendChild(hb);
+    }
+    if (!m || m.tagName !== 'IMG') return;
+    // 사진 위·아래 가장자리 평균색을 뽑아, 세로 화면에서 남는 공간을 이음새 없이 채움
+    const edge = () => {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 36;
+      const x = c.getContext('2d'); x.drawImage(m, 0, 0, 64, 36);
+      const avg = y => { const d = x.getImageData(0, y, 64, 1).data; let r = 0, g = 0, b = 0; for (let k = 0; k < d.length; k += 4) { r += d[k]; g += d[k + 1]; b += d[k + 2]; } return `rgb(${r / 64 | 0},${g / 64 | 0},${b / 64 | 0})`; };
+      const h = document.querySelector('.hero');
+      h.style.setProperty('--edge-top', avg(0)); h.style.setProperty('--edge-bottom', avg(35));
+    };
+    m.complete ? edge() : m.addEventListener('load', edge);
+  });
+  // 작업별 롤링 줄: 칸 수 조절 · 누끼 굿즈는 흰 바탕에 잘리지 않게(contain)
+  if (w.roll) {
+    const g = document.querySelector('.g-roll'), t = g.querySelector('.g-roll-track');
+    [...t.children].slice(w.roll.n).forEach(f => f.remove());
+    [...t.children].forEach(f => f.style.removeProperty('--o'));
+    if (w.roll.contain) g.classList.add('g-roll--contain');
+    g.setAttribute('aria-label', `자동으로 흐르는 사진 ${w.roll.n}장 (마우스를 올리면 멈춤)`);
+  }
+  // 롤링 줄: 6칸을 한 번 더 복제해 끊김 없이 이어 흐르게 함 (복제본은 스크린리더에서 숨김)
+  document.querySelectorAll('.g-roll-track').forEach(t => [...t.children].forEach(f => {
+    const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); t.appendChild(c);
+  }));
+  const order = ['g01', 'g02', 'g03', 'g04', 'g05', 'g06', 'g07'];
+  // 칸 이름을 먼저 붙여 두고(틀을 바꿔도 이름이 밀리지 않게)
+  [...document.querySelectorAll('.gallery .g')].forEach((el, k) => {
+    const inSlider = el.closest('.g-slider'), isQ = el.classList.contains('card-white');
+    if (!el.dataset.slot) el.dataset.slot = inSlider ? 's' + ([...inSlider.children].indexOf(el) + 1) : isQ ? 'q' : (k < 7 ? order[k] : 'g08');
+  });
+  // 작업별 틀 바꾸기: 02·03 두 칸 줄 → 정사각 세 칸 (02, 03, 03b)
+  if (w.row2 === 'sq3') {
+    const row = document.querySelector('.gallery-rest > .g-2');
+    row.className = 'g-row g-3';
+    row.innerHTML = ['g02', 'g03', 'g03b'].map((n, k) => `<figure class="g g-sq ph-light" data-slot="${n}"><span>0${k + 2} · 정사각</span></figure>`).join('');
+  }
+  // 작업별 브랜드 가이드 칸: 04 영상 아래에 가로 4:3 칸 추가
+  if (w.guideAfter) {
+    const after = document.querySelector(`.gallery [data-slot="${w.guideAfter}"]`);
+    after.insertAdjacentHTML('afterend', '<figure class="g g-4x3 ph-light" data-slot="guide"><span>브랜드 가이드</span></figure>');
+  }
+  // 작업별 팝업 섹션: 롤링 줄 아래에 설명 + 사진 (큰 컷 1 + 세로 3)
+  if (w.popup) {
+    const p = w.popup, roll = document.querySelector('.g-roll');
+    roll.insertAdjacentHTML('afterend', `
+      <section class="pp" aria-labelledby="pp-title">
+        <div class="pp-head">
+          <span class="dp-pill">${p.pill}</span>
+          <h2 id="pp-title" class="pp-title">${p.title}</h2>
+          <p class="pp-desc">${p.desc}</p>
+        </div>
+        <figure class="g g-4x3 ph-light" data-slot="popup/01"><span>팝업 01</span></figure>
+        <div class="g-row g-3">${['02', '03', '04'].map(n => `<figure class="g g-3x4 ph-light" data-slot="popup/${n}"><span>팝업 ${n}</span></figure>`).join('')}</div>
+      </section>`);
+  }
+  // 작업별 상세페이지 (폰 화면 안 이미지·제품명·배경색)
+  if (w.detail) {
+    const d = w.detail, dp = document.querySelector('.dp'), scr = dp.querySelector('.dp-screen');
+    scr.innerHTML = Array.from({ length: d.n }, (_, k) => `<img src="../../assets/work/${w.id}/detail/${String(k + 1).padStart(2, '0')}.${d.ext}" alt="" loading="lazy" decoding="async">`).join('');
+    scr.setAttribute('aria-label', `${d.product} 상세페이지 (스크롤해서 보기)`);
+    dp.querySelector('.dp-product').innerHTML = `<span>Product</span>${d.product}`;
+    if (d.bg) dp.style.background = d.bg;
+    if (d.bar) dp.style.setProperty('--dp-bar', d.bar);
+  }
+  // 작업별 틀 바꾸기: 큰 슬라이드 → 넘기지 않는 고정 두 칸 (슬라이드 1·2)
+  if (w.bigSlider === 'fixed2') {
+    const wrap = document.querySelector('.g-slider:not(.g-slider-3)').closest('.g-slider-wrap');
+    const row = document.createElement('div'); row.className = 'g-row g-2';
+    row.innerHTML = ['s1', 's2'].map((n, k) => `<figure class="g g-4x5 ph-light" data-slot="${n}"><span>슬라이드 ${k + 1} · 세로 4:5</span></figure>`).join('');
+    wrap.replaceWith(row);
+  }
+  // 작업별 틀 바꾸기: 05~07 정사각 줄 → 오른쪽으로 넘기는 정사각 슬라이드 (세 장씩 보임)
+  if (w.row3 && w.row3.slides) {
+    const rows = [...document.querySelectorAll('.gallery-rest > .g-3')], r3 = rows[rows.length - 1];
+    const names = Array.from({ length: w.row3.slides }, (_, k) => k < 3 ? 'g0' + (k + 5) : 'g07' + 'bcdefghij'[k - 3]);
+    const wrap = document.createElement('div'); wrap.className = 'g-slider-wrap';
+    wrap.innerHTML = `<div class="g-slider g-slider-3" tabindex="0" aria-label="가로로 넘기는 이미지 (드래그·가로 스크롤)">${names.map((n, k) => `<figure class="g g-sq ph-light" data-slot="${n}"><span>0${5} 슬라이드 ${k + 1}</span></figure>`).join('')}</div>
+      <button class="g-arrow g-prev" type="button" aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="g-arrow g-next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+    r3.replaceWith(wrap);
+  }
+  [...document.querySelectorAll('.gallery .g')].forEach(el => {
+    const slot = el.dataset.slot;
+    if (w.pos && w.pos[slot]) el.style.setProperty('--o', w.pos[slot]); // 작업별 사진 자르기 위치
+    if (slot === 'g01' && window.mountPoohMotion && mountPoohMotion(el, w.id)) { /* 캐릭터 모션 */ }
+    else if (slot === 'g01') mountReel(el, w.id).then(ok => { if (!ok) fillSlot(el, w.id, slot, `${w.title} ${slot}`); });
+    else if (slot === 'guide' && window.mountGuide && mountGuide(el, w.id)) { /* 브랜드 가이드 카드 */ }
+    else if (slot === 'g04' && !w.guideAfter && window.mountGuide && mountGuide(el, w.id)) { /* 브랜드 가이드 카드 */ }
+    else fillSlot(el, w.id, slot, `${w.title} ${slot}`);
+  });
+
+  // 다른 작업 3개 (다음 순서)
+  document.querySelector('.related-list').innerHTML = [1, 2, 3].map(k => {
+    const r = WORKS[(i + k) % WORKS.length];
+    return `<li class="card"><a href="work.html?id=${r.id}" data-transition>
+      <div class="card-img ph"><span class="ph-no">${r.id}</span><span class="ph-what">${r.title}</span><span class="ph-spec">세로 3:5</span></div>
+      <div class="meta"><p class="tags">${r.tags.map(t => `<span>${t}</span>`).join('')}</p>
+      <h3 class="title"><b>${r.title}</b> <span class="en">${r.name}</span></h3></div></a></li>`;
+  }).join('');
+  document.querySelectorAll('.related-list .card').forEach((c, k) => {
+    const r = WORKS[(i + k + 1) % WORKS.length];
+    const ci = c.querySelector('.card-img');
+    // 홈 카드와 같은 모습·호버: 01은 로고 모션, 02는 로고 + 떠오르는 비눗방울
+    if (r.id === '01' && window.mountLogoMotion) mountLogoMotion(ci);
+    else if (r.id === '02' && window.mountPoohHero) { ci.classList.remove('ph'); mountPoohHero(ci, '02', r.title, 'card.jpg'); }
+    else fillSlot(ci, r.id, 'card', r.title);
+  });
+
+  // 페이지 전환: 들어올 때 검정 막이 위로 걷힘, 나갈 때 아래에서 덮음
+  const curtain = document.querySelector('.curtain');
+  requestAnimationFrame(() => requestAnimationFrame(() => curtain.classList.remove('is-in')));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-transition]');
+    if (!a || reduce || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    curtain.classList.add('is-out');
+    setTimeout(() => { location.href = a.href; }, 420);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) curtain.classList.remove('is-out', 'is-in'); });
+
+  // 섹션이 화면에 들어오면 서서히 나타남 (this.design의 animateable)
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('is-shown'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('.gallery-rest > *').forEach(el => { el.classList.add('fade'); io.observe(el); });
+  }
+
+  // 슬라이더: 마우스로 끌어서 넘기기 · 화살표로 한 장씩 (페이지 안의 모든 슬라이더)
+  document.querySelectorAll('.g-slider-wrap').forEach(wrap => {
+    const slider = wrap.querySelector('.g-slider');
+    let down = null;
+    slider.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = { x: e.clientX, s: slider.scrollLeft }; slider.classList.add('is-drag'); });
+    addEventListener('pointermove', e => { if (down) slider.scrollLeft = down.s - (e.clientX - down.x); });
+    addEventListener('pointerup', () => { down = null; slider.classList.remove('is-drag'); });
+    const prev = wrap.querySelector('.g-prev'), next = wrap.querySelector('.g-next');
+    const step = () => slider.firstElementChild.getBoundingClientRect().width + 10;
+    prev.addEventListener('click', () => slider.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => slider.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+    const syncArrows = () => {
+      const max = slider.scrollWidth - slider.clientWidth - 2;
+      prev.disabled = slider.scrollLeft <= 2; next.disabled = slider.scrollLeft >= max;
+      wrap.classList.toggle('no-scroll', max <= 0);
+    };
+    slider.addEventListener('scroll', syncArrows, { passive: true });
+    addEventListener('resize', syncArrows); addEventListener('load', syncArrows); syncArrows();
+  });
+  // 상세페이지 폰: 스크롤 진행 막대, 한 번 스크롤하면 힌트 숨김
+  const dpS = document.querySelector('.dp-screen');
+  if (dpS) {
+    const bar = document.querySelector('.dp-progress i'), dp = dpS.closest('.dp');
+    dpS.addEventListener('scroll', () => {
+      const p = dpS.scrollTop / Math.max(1, dpS.scrollHeight - dpS.clientHeight);
+      bar.style.transform = `scaleY(${p})`;
+      if (dpS.scrollTop > 40) dp.classList.add('is-scrolled');
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# 공개 저장소(GitHub Pages)에는 사이트에 실제로 쓰는 파일만 올림
+# 승인 전 자료(assets/_reference), 기획 메모, 도구 설정은 올리지 않음
+/*
+!/.gitignore
+!/index.html
+!/.nojekyll
+!/design/
+/design/*
+!/design/mockup/
+!/assets/
+/assets/*
+!/assets/work/
+!/assets/brand/
+.DS_Store
