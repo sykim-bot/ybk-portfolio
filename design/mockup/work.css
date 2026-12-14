@@ -413,3 +413,5 @@
   .g-roll-track > .g { scroll-snap-align: start; }
   .g-roll-track > [aria-hidden="true"] { display: none; }
 }
+/* "다른 작업"을 숨기는 동안 마지막 사진 아래에 흰 여백을 넉넉히 남김 */
+.related[hidden] { display: block !important; visibility: hidden; height: clamp(200px, 30vh, 360px); padding: 0; overflow: hidden; }
