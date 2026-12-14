@@ -13,14 +13,3 @@
 !/assets/brand/
 .DS_Store
 
-# 03 사뮤르 × WEJI 영상: 작가 게재 동의 확인 전까지 공개 저장소에 안 올림
-/assets/work/03/g01.*
-/assets/work/03/g03.*
-/assets/work/03/artist-*
-/assets/work/03/g05.*
-/assets/work/03/g06.*
-/assets/work/03/s[0-9]*
-/assets/work/03/g09.*
-/assets/work/03/g1[0-4].*
-/assets/work/03/detail/
-/assets/work/03/guide-label.*
