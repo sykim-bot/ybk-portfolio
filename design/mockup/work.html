@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700&family=Archivo:wdth,wght@125,700;125,800;125,900&family=Fredoka:wght@500;600;700&family=Cinzel:wght@400;600;700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="styles.css?v=12150403">
-<link rel="stylesheet" href="work.css?v=12150403">
+<link rel="stylesheet" href="styles.css?v=12150408">
+<link rel="stylesheet" href="work.css?v=12150408">
 </head>
 <body class="work-page">
 
@@ -133,14 +133,14 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="work-data.js?v=12150403"></script>
-<script src="img-slots.js?v=12150403"></script>
-<script src="reel.js?v=12150403"></script>
-<script src="guide.js?v=12150403"></script>
-<script src="artist.js?v=12150403"></script>
-<script src="pooh-motion.js?v=12150403"></script>
-<script src="samure-fx.js?v=12150403"></script>
-<script src="logo-motion.js?v=12150403"></script>
+<script src="work-data.js?v=12150408"></script>
+<script src="img-slots.js?v=12150408"></script>
+<script src="reel.js?v=12150408"></script>
+<script src="guide.js?v=12150408"></script>
+<script src="artist.js?v=12150408"></script>
+<script src="pooh-motion.js?v=12150408"></script>
+<script src="samure-fx.js?v=12150408"></script>
+<script src="logo-motion.js?v=12150408"></script>
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const id = new URLSearchParams(location.search).get('id') || '01';
@@ -177,12 +177,17 @@
     }
     // 대표 이미지 위 반짝이 (사뮤르) — samure-fx.js
     if (ok && w.heroSparkle && window.addSparkle) addSparkle(document.querySelector('.hero'), 26);
-    // 세로 화면(모바일): 가로 대표 이미지 대신 세로 3:5 컷(card.jpg)으로 화면을 꽉 채움
-    if (m && m.tagName === 'IMG' && w.heroPortrait) {
-      const h = document.querySelector('.hero'), wide = m.src, tall = `../../assets/work/${w.id}/${w.heroPortrait}`;
-      const mq = matchMedia('(max-aspect-ratio: 1/1)');
-      const apply = () => { h.classList.toggle('hero-portrait', mq.matches); m.src = mq.matches ? tall : wide; };
-      mq.addEventListener('change', apply); apply();
+    // 세로 화면(모바일): 가로 대표 이미지 대신 세로 3:5 컷(card.jpg, 없으면 그대로)으로 화면을 꽉 채움 — 모든 작업 공통
+    if (m && m.tagName === 'IMG') {
+      // 모바일 전용 컷(hero-m.jpg: 로고를 더 줄인 버전)이 있으면 그걸, 없으면 card.jpg
+      const h = document.querySelector('.hero'), wide = m.src, base = `../../assets/work/${w.id}/`;
+      const use = tall => {
+        const mq = matchMedia('(max-aspect-ratio: 1/1)');
+        const apply = () => { h.classList.toggle('hero-portrait', mq.matches); m.src = mq.matches ? tall : wide; };
+        mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply); apply();
+      };
+      const tryLoad = (list) => { if (!list.length) return; const p = new Image(); p.onload = () => use(p.src); p.onerror = () => tryLoad(list.slice(1)); p.src = base + list[0]; };
+      tryLoad(w.heroPortrait ? [w.heroPortrait] : ['hero-m.jpg', 'card.jpg']);
     }
     if (!m || m.tagName !== 'IMG') return;
     // 사진 위·아래 가장자리 평균색을 뽑아, 세로 화면에서 남는 공간을 이음새 없이 채움
