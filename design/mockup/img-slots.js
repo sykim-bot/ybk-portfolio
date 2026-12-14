@@ -5,7 +5,8 @@
 (function () {
   const BASE = '../../assets/work/';
   const EXT = ['webp', 'jpg', 'jpeg', 'png'];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 윈도우 '애니메이션 효과 끄기'(동작 줄이기) 설정이어도 작업 영상은 재생 (소리 없는 짧은 루프라 그대로 보여줌)
+  const reduce = false;
 
   const tryImage = url => new Promise(res => { const i = new Image(); i.onload = () => res(url); i.onerror = () => res(null); i.src = url; });
   async function findImage(id, slot) { for (const e of EXT) { const u = await tryImage(`${BASE}${id}/${slot}.${e}`); if (u) return u; } return null; }

@@ -256,11 +256,6 @@
 .g-roll--contain .g { background: #fff; }
 .g-roll--contain .slot-media { object-fit: contain; padding: 9%; box-sizing: border-box; background: #fff; }
 @media (max-width: 760px) { .g-roll-track > .g { flex-basis: 72cqw; } .g-roll-track { animation-duration: 36s; } }
-@media (prefers-reduced-motion: reduce) {
-  .g-roll { overflow-x: auto; scrollbar-width: none; }
-  .g-roll-track { animation: none; }
-  .g-roll-track > [aria-hidden="true"] { display: none; }
-}
 
 /* 슬라이드 좌우 화살표 — 원 없이 화살표만 (밝은 사진 위에서도 보이게 그림자) */
 .g-slider-wrap { position: relative; }
@@ -405,9 +400,6 @@
   background: linear-gradient(100deg, transparent, rgba(255,255,255,.75) 50%, transparent); mix-blend-mode: soft-light;
   rotate: 18deg; animation: hsSweep 4.5s ease-in-out 1s infinite; }
 @keyframes hsSweep { 0% { left: -60%; } 40%, 100% { left: 140%; } }
-@media (prefers-reduced-motion: reduce) {
-  .hs-star { animation: none; opacity: .8; } .hs-dust, .hs-shine { display: none; } .hs-glow { animation: none; opacity: .5; }
-}
 /* 세로 대표 컷이 있는 작업(heroPortrait): 모바일에서도 화면을 꽉 채움 */
 @media (max-aspect-ratio: 1/1) { .hero.hero-portrait .slot-media { object-fit: cover; } }
 /* 세로 화면: 세로 대표 컷으로 바뀔 때까지 가로 사진을 숨김(작은 가로 사진이 잠깐 보이는 현상 방지) */
