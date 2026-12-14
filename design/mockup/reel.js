@@ -16,7 +16,8 @@
     r: '../../assets/brand/akei-r.png', rX: 1484, rW: 102,
     cuts: [[0, 461], [461, 912], [912, 1298], [1298, 1458]] };
   const HERO_CARD = 'living-02'; // 4장면 가운데 카드 제품
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 브랜드 모션은 운영체제의 '움직임 줄이기' 설정과 상관없이 항상 재생 (작고 부드러운 반복 모션이라 사용자 결정으로 예외)
+  const reduce = false;
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const seg = (t, a, b) => clamp((t - a) / (b - a));

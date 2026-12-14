@@ -10,7 +10,8 @@
   const out5 = p => 1 - Math.pow(1 - p, 5);
   const io3 = p => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
   const lerp = (a, b, p) => a + (b - a) * p;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 브랜드 모션은 운영체제의 '움직임 줄이기' 설정과 상관없이 항상 재생 (작고 부드러운 반복 모션이라 사용자 결정으로 예외)
+  const reduce = false;
   const mask = u => `-webkit-mask-image:url(${u});mask-image:url(${u})`;
 
   window.mountLogoMotion = function (el) {

@@ -43,9 +43,10 @@ h1, h2, p, dl, dd { margin: 0; }
   padding: 22px var(--pad); pointer-events: none;
 }
 .site-header > * { pointer-events: auto; }
+.logo .reg { font-weight: 300; font-size: .5em; vertical-align: .62em; margin-left: .02em; opacity: .55; }
 .logo {
-  font-family: "DM Serif Display", var(--serif); font-style: italic; font-weight: 400;
-  font-size: 40px; line-height: 1; letter-spacing: -0.03em;
+  font-family: "Inter", var(--sans); font-weight: 700;   /* 첫 화면 문장의 YBK®와 같은 글자 */
+  font-size: 32px; line-height: 1; letter-spacing: -0.035em;
   color: #fff; mix-blend-mode: difference;   /* this.design: 어떤 사진 위에서도 보이게 */
 }
 .header-actions { display: flex; align-items: center; gap: 8px; }
@@ -208,7 +209,7 @@ h1, h2, p, dl, dd { margin: 0; }
 /* ── 모바일 ─────────────────────────── */
 @media (max-width: 640px) {
   .site-header { padding: 16px var(--pad); }
-  .logo { font-size: 24px; }
+  .logo { font-size: 22px; }
   .pill { height: 40px; padding: 0 16px; font-size: 14px; }
   .pill-round { width: 40px; height: 40px; }
   .pill:not(.pill-light) { display: none; }   /* 스튜디오 버튼은 모바일에서 숨김 */

@@ -335,7 +335,7 @@
 @keyframes pm-rise { to { transform: translateY(-135cqh); } }
 @keyframes pm-sway { from { transform: translateX(calc(var(--sw) * -1)) scale(1.015, .985); } to { transform: translateX(var(--sw)) scale(.985, 1.015); } }
 @keyframes pm-film { to { rotate: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .pm-bub, .pm-bub b, .pm-bub b::before, .pm-heart { animation: none; } .pm-bub { bottom: 30%; } }
+/* 비눗방울·하트도 '움직임 줄이기' 설정과 상관없이 항상 움직임 (사용자 결정) */
 
 /* 팝업 섹션 (작업별, 롤링 줄 아래) */
 .pp { display: grid; gap: 10px; }
