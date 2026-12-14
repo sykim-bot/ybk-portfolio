@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="styles.css?v=12150408">
-<link rel="stylesheet" href="work.css?v=12150408">
+<link rel="stylesheet" href="styles.css?v=12150423">
+<link rel="stylesheet" href="work.css?v=12150423">
 </head>
 <body>
 
@@ -141,10 +141,10 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="img-slots.js?v=12150408"></script>
-<script src="logo-motion.js?v=12150408"></script>
-<script src="pooh-motion.js?v=12150408"></script>
-<script src="samure-fx.js?v=12150408"></script>
+<script src="img-slots.js?v=12150423"></script>
+<script src="logo-motion.js?v=12150423"></script>
+<script src="pooh-motion.js?v=12150423"></script>
+<script src="samure-fx.js?v=12150423"></script>
 <script>
   const wall = document.querySelector('.wall');
   // 01 아케이 카드: 상세 페이지 릴과 같은 로고 모션
@@ -231,7 +231,11 @@
     curtain.classList.add('is-out');
     setTimeout(() => { location.href = a.href; }, 420);
   });
-  addEventListener('pageshow', e => { if (e.persisted) curtain.classList.remove('is-out'); });
+  // 뒤로가기·앞으로가기(특히 아이폰·카톡 브라우저)로 돌아와도 검정 막이 남지 않게: 떠날 때·돌아올 때 모두 걷음
+  const clearCurtain = () => { curtain.style.transition = 'none'; curtain.classList.remove('is-out', 'is-in'); curtain.offsetWidth; curtain.style.transition = ''; };
+  addEventListener('pagehide', clearCurtain);
+  addEventListener('pageshow', e => { if (e.persisted) clearCurtain(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(() => { if (curtain.classList.contains('is-out')) clearCurtain(); }, 1200); });
 </script>
 </body>
 </html>

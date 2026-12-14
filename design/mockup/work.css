@@ -20,6 +20,10 @@
 }
 .curtain.is-in { transform: scaleY(1); transition: none; }
 .curtain.is-out { transform-origin: 50% 100%; transform: scaleY(1); transition-duration: .42s; }
+/* 안전장치: 스크립트가 멈추거나 뒤로가기로 돌아와도 검정 막이 화면에 남지 않게 일정 시간 뒤 스스로 걷힘 */
+.curtain.is-in { animation: curtainSafe 0s 1.2s forwards; }
+.curtain.is-out { animation: curtainSafe 0s 2.5s forwards; }
+@keyframes curtainSafe { to { transform: scaleY(0); } }
 
 /* 사진 자리 (어두운 / 밝은 바탕) */
 .ph-dark { background: #141414; }
@@ -73,12 +77,13 @@
 /* 갤러리: 패널 위로 올라옴 */
 .gallery { position: relative; z-index: 2; margin-top: 70vh; }  /* 패널이 멈춰 읽히는 구간 */
 .gallery > .g, .gallery-rest > * { width: min(var(--wmax), calc(100% - 2 * var(--pad))); margin-inline: auto; }
-.gallery-rest { background: var(--page); width: 100% !important; padding: 10px 0 0; display: grid; gap: 10px; }
+.gallery-rest { background: var(--page); width: 100% !important; padding: 10px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .g-16x9 { aspect-ratio: 16 / 9; }
 .g-4x3 { aspect-ratio: 4 / 3; }
 .g-4x5 { aspect-ratio: 4 / 5; }
 .g-sq { aspect-ratio: 1; }
 .g-row { display: grid; gap: 10px; }
+.g-row > * { min-width: 0; }  /* 긴 안내 글자가 칸을 화면 밖으로 밀지 않게 */
 .g-2 { grid-template-columns: 1fr 1fr; }
 .g-3 { grid-template-columns: repeat(3, 1fr); }
 
@@ -405,3 +410,6 @@
 }
 /* 세로 대표 컷이 있는 작업(heroPortrait): 모바일에서도 화면을 꽉 채움 */
 @media (max-aspect-ratio: 1/1) { .hero.hero-portrait .slot-media { object-fit: cover; } }
+/* 세로 화면: 세로 대표 컷으로 바뀔 때까지 가로 사진을 숨김(작은 가로 사진이 잠깐 보이는 현상 방지) */
+.hero .slot-media { transition: opacity .35s ease; }
+.hero.hero-hold .slot-media { opacity: 0; }

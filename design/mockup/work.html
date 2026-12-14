@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700&family=Archivo:wdth,wght@125,700;125,800;125,900&family=Fredoka:wght@500;600;700&family=Cinzel:wght@400;600;700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="styles.css?v=12150408">
-<link rel="stylesheet" href="work.css?v=12150408">
+<link rel="stylesheet" href="styles.css?v=12150423">
+<link rel="stylesheet" href="work.css?v=12150423">
 </head>
 <body class="work-page">
 
@@ -133,14 +133,14 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="work-data.js?v=12150408"></script>
-<script src="img-slots.js?v=12150408"></script>
-<script src="reel.js?v=12150408"></script>
-<script src="guide.js?v=12150408"></script>
-<script src="artist.js?v=12150408"></script>
-<script src="pooh-motion.js?v=12150408"></script>
-<script src="samure-fx.js?v=12150408"></script>
-<script src="logo-motion.js?v=12150408"></script>
+<script src="work-data.js?v=12150423"></script>
+<script src="img-slots.js?v=12150423"></script>
+<script src="reel.js?v=12150423"></script>
+<script src="guide.js?v=12150423"></script>
+<script src="artist.js?v=12150423"></script>
+<script src="pooh-motion.js?v=12150423"></script>
+<script src="samure-fx.js?v=12150423"></script>
+<script src="logo-motion.js?v=12150423"></script>
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const id = new URLSearchParams(location.search).get('id') || '01';
@@ -164,6 +164,10 @@
     h.style.background = w.heroBg; h.classList.add('hero-wait');
     h.style.setProperty('--edge-top', w.heroBg); h.style.setProperty('--edge-bottom', w.heroBg);
   }
+  // 세로 화면: 가로 대표 이미지가 잠깐 비치지 않게, 세로 컷으로 바뀔 때까지 사진을 숨겨 둠
+  const heroEl = document.querySelector('.hero');
+  const unwait = () => heroEl.classList.remove('hero-hold');
+  if (matchMedia('(max-aspect-ratio: 1/1)').matches) { heroEl.classList.add('hero-hold'); setTimeout(unwait, 2500); }
   fillSlot(document.querySelector('.hero'), w.id, 'hero', `${w.title} 대표 이미지`).then(ok => {
     const m = ok && document.querySelector('.hero .slot-media');
     // 대표 이미지 위로 비눗방울이 천천히 떠오름 (푸러블 갤러리 01과 같은 방울)
@@ -183,12 +187,12 @@
       const h = document.querySelector('.hero'), wide = m.src, base = `../../assets/work/${w.id}/`;
       const use = tall => {
         const mq = matchMedia('(max-aspect-ratio: 1/1)');
-        const apply = () => { h.classList.toggle('hero-portrait', mq.matches); m.src = mq.matches ? tall : wide; };
+        const apply = () => { h.classList.toggle('hero-portrait', mq.matches); m.src = mq.matches ? tall : wide; if (m.complete) unwait(); else m.addEventListener('load', unwait, { once: true }); };
         mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply); apply();
       };
-      const tryLoad = (list) => { if (!list.length) return; const p = new Image(); p.onload = () => use(p.src); p.onerror = () => tryLoad(list.slice(1)); p.src = base + list[0]; };
+      const tryLoad = (list) => { if (!list.length) return unwait(); const p = new Image(); p.onload = () => use(p.src); p.onerror = () => tryLoad(list.slice(1)); p.src = base + list[0]; };
       tryLoad(w.heroPortrait ? [w.heroPortrait] : ['hero-m.jpg', 'card.jpg']);
-    }
+    } else unwait();
     if (!m || m.tagName !== 'IMG') return;
     // 사진 위·아래 가장자리 평균색을 뽑아, 세로 화면에서 남는 공간을 이음새 없이 채움
     const edge = () => {
@@ -321,7 +325,11 @@
     curtain.classList.add('is-out');
     setTimeout(() => { location.href = a.href; }, 420);
   });
-  addEventListener('pageshow', e => { if (e.persisted) curtain.classList.remove('is-out', 'is-in'); });
+  // 뒤로가기·앞으로가기(특히 아이폰·카톡 브라우저)로 돌아와도 검정 막이 남지 않게: 떠날 때·돌아올 때 모두 걷음
+  const clearCurtain = () => { curtain.style.transition = 'none'; curtain.classList.remove('is-out', 'is-in'); curtain.offsetWidth; curtain.style.transition = ''; };
+  addEventListener('pagehide', clearCurtain);
+  addEventListener('pageshow', e => { if (e.persisted) clearCurtain(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(() => { if (curtain.classList.contains('is-out')) clearCurtain(); }, 1200); });
 
   // 섹션이 화면에 들어오면 서서히 나타남 (this.design의 animateable)
   if (!reduce && 'IntersectionObserver' in window) {
