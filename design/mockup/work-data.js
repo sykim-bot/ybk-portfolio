@@ -13,7 +13,7 @@ window.WORKS = [
     body: '캐릭터, 깅엄 체크 패턴, 패키지 디자인부터 전시 공간까지 일관된 디자인 언어를 적용하여 푸러블만의 브랜드 세계관을 완성했습니다.',
     creditsLabel: 'PoohLovel',
     credits: 'A laundry and lifestyle brand that brings warmth and playfulness to everyday life. Through signature characters, soft pastel tones, and gingham patterns, we created a cohesive visual identity across packaging and spatial experiences.' },
-  { id: '03', name: 'SAMURE × WEJI', title: '사뮤르 × WEJI', line: '받고 싶은 홍삼', tags: ['Package', 'Art Collab', 'Web', 'Animation'], accent: '#E0899F', row3: 'pair', heroSparkle: true, guideAfter: 'g04', bigSlider: 'fixed3', roll: { n: 6 }, detail: { n: 20, ext: 'webp', product: '사뮤르 이너뷰티 홍삼스틱', bg: '#FBE6EE', bar: '#E0899F' }, pos: { s1: '50% 60%', s2: '50% 55%', s3: '50% 88%', g09: '50% 45%', g10: '50% 55%', g11: '42% 50%', g14: '50% 55%' },
+  { id: '03', name: 'SAMURE × WEJI', title: '사뮤르 × WEJI', line: '받고 싶은 홍삼', tags: ['Package', 'Art Collab', 'Web', 'Animation'], accent: '#E0899F', row3: 'pair', heroBg: '#EE9CC8', heroSparkle: true, guideAfter: 'g04', bigSlider: 'fixed3', roll: { n: 6 }, detail: { n: 20, ext: 'webp', product: '사뮤르 이너뷰티 홍삼스틱', bg: '#FBE6EE', bar: '#E0899F' }, pos: { s1: '50% 60%', s2: '50% 55%', s3: '50% 88%', g09: '50% 45%', g10: '50% 55%', g11: '42% 50%', g14: '50% 55%' },
     lead: '사뮤르는 건강과 아름다움을 담은 <b>이너뷰티 홍삼 브랜드</b>입니다. 감각적인 컬러와 아티스트 WEJI의 일러스트를 통해 기존 홍삼의 이미지를 현대적으로 재해석했습니다.',
     body: '아트 패키지부터 오브제백, 비주얼 콘텐츠까지 일관된 디자인 언어를 적용하여 선물의 가치를 높였습니다.',
     creditsLabel: 'SAMURE',
