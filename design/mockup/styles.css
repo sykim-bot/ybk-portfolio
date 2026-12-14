@@ -56,7 +56,7 @@ h1, h2, p, dl, dd { margin: 0; }
   font: inherit; font-size: 15px; font-weight: 600; border: 0; cursor: pointer;
   transition: background .25s var(--ease), color .25s var(--ease);
 }
-.pill { padding: 0 24px; }
+.pill { padding: 0 24px; white-space: nowrap; }  /* 어느 화면에서도 버튼 글자가 두 줄로 깨지지 않게 */
 .pill-round { width: 46px; }
 .pill:hover, .pill-round:hover { background: #333333; }
 .pill-light { background: var(--fg); color: var(--bg); }
