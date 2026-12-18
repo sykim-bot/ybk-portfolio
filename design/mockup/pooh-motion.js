@@ -52,7 +52,6 @@
     const stage = el.querySelector('.pm'), body = stage.querySelector('.pm-body'), shadow = stage.querySelector('.pm-shadow');
     const imgs = Object.fromEntries([...body.children].map(i => [i.dataset.n, i]));
     const ar = {}; // 각 컷의 가로/세로 비율
-    Object.entries(imgs).forEach(([n, i]) => { const f = () => { ar[n] = i.naturalWidth / i.naturalHeight; layout(); }; i.complete && i.naturalWidth ? f() : i.addEventListener('load', f); });
 
     // 시간표: 각 장면의 시작 시각
     let T = 0;
@@ -66,6 +65,8 @@
       names.forEach(n => { const i = imgs[n], h = unit * set.poses[n].h; i.style.height = h + 'px'; i.style.width = ar[n] ? h * ar[n] + 'px' : 'auto'; });
       shadow.style.width = unit * .62 + 'px'; shadow.style.height = unit * .07 + 'px';
     }
+    // 컷 비율 읽기: 위의 W·H·layout이 준비된 뒤에 연결 (사진이 캐시돼 바로 뜨는 재방문에서도 오류 없게)
+    Object.entries(imgs).forEach(([n, i]) => { const f = () => { ar[n] = i.naturalWidth / i.naturalHeight; layout(); }; i.complete && i.naturalWidth ? f() : i.addEventListener('load', f); });
     function show(n) { if (n === cur) return; if (cur) imgs[cur].classList.remove('on'); imgs[n].classList.add('on'); cur = n; }
 
     // 한 순간의 모습: 위로 뜬 높이(y), 가로·세로 늘어남(sx, sy), 기울기(rot)
