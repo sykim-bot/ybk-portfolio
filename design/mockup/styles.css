@@ -87,6 +87,13 @@ h1, h2, p, dl, dd { margin: 0; }
 .intro-title i { font-style: italic; }
 .intro-title .reg { color: #6E6E6E; font-weight: 300; font-size: .5em; vertical-align: .62em; margin-left: .02em; }
 .intro-title .bracket { color: #6E6E6E; font-weight: 300; padding-inline: .02em; }
+/* creative collective → technology 순서로 은박(실버 포일) 광택이 글자 속을 훑고, 6~7초 쉼 (10초 주기) */
+.drag-sel i, .kw-tech { background: linear-gradient(90deg, var(--fg) 0 33%, #8A8D92 38%, #FFFFFF 42%, #5E6166 46%, #D9DCE0 50%, #FFFFFF 53%, #6F7277 57%, #C4C7CC 62%, var(--fg) 67% 100%) 100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; margin-right: -.06em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: dragSweep 10s cubic-bezier(.7,0,.3,1) .6s infinite; }
+@keyframes dragSweep { 0% { background-position: 100% 0; } 20%, 100% { background-position: 0 0; } }  /* 2초 지나가고 8초 쉼 */
+@media (prefers-reduced-motion: reduce) { .drag-sel i, .kw-tech { animation: none !important; } }
+.kw-tech { animation-delay: 2.2s; padding-right: .02em; margin-right: -.02em; }  /* technology: 같은 은박, creative collective 바로 뒤를 이어 지나감 → 함께 쉼 */
 .display-serif { font-family: "Instrument Serif", var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; font-size: 1.08em; }
 
 /* ── 2. 작업 벽 ─────────────────────── */
@@ -184,8 +191,8 @@ h1, h2, p, dl, dd { margin: 0; }
 .bc { font-size: 14px; color: var(--fg-2); text-align: right; }
 .brand-list a:hover, .brand-list a:focus-visible { color: var(--c); padding-left: 12px; }
 .brand-list a:hover .bn::before, .brand-list a:focus-visible .bn::before {
-  content: ""; display: inline-block; width: .5em; height: .5em; border-radius: 50%;
-  background: var(--c); margin-right: .25em; vertical-align: .1em;
+  content: ""; display: inline-block; width: .22em; height: .22em; border-radius: 50%;
+  background: var(--c); margin-right: .22em; vertical-align: .32em;
 }
 
 /* ── 5. 마무리 ──────────────────────── */
@@ -212,9 +219,8 @@ h1, h2, p, dl, dd { margin: 0; }
   .logo { font-size: 22px; }
   .pill { height: 40px; padding: 0 16px; font-size: 14px; }
   .pill-round { width: 40px; height: 40px; }
-  .pill:not(.pill-light):not(.pill-lab) { display: none; }   /* 스튜디오 버튼만 모바일에서 숨김 (Studio Lab은 보임) */
+  .pill:not(.pill-light) { display: none; }   /* 스튜디오 버튼만 모바일에서 숨김 */
   .header-actions { gap: 6px; }
-  .pill-lab { padding: 0 12px; }
   .pill { white-space: nowrap; }
   .intro { position: static; height: auto; min-height: 0; padding: 112px var(--pad) 56px; }
   .intro-title { font-size: 40px; line-height: 1.02; }
@@ -245,7 +251,7 @@ h1, h2, p, dl, dd { margin: 0; }
 /* 사진이 들어오면 빈 칸 가이드를 숨기고 사진으로 꽉 채움 */
 .has-media { position: relative; }
 .slot-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--o, 50% 50%); display: block; }
-.has-media > :not(.slot-media):not(.reel-stage):not(.gd):not(.at):not(.hero-sparkle) { visibility: hidden; }
+.has-media > :not(.slot-media):not(.reel-stage):not(.gd):not(.at):not(.hero-sparkle):not(.hero-twinkle):not(.pf-layer) { visibility: hidden; }
 .card-img.has-media { border: 0; }
 /* 영상은 사진 위에 얹고, 실제로 재생이 시작되면 나타남 (사진이 없으면 바로 보임) */
 .slot-video { z-index: 1; }
@@ -277,18 +283,31 @@ h1, h2, p, dl, dd { margin: 0; }
   .wall[data-view="grid"] .card:focus-within .lm-logo { translate: 0 var(--lm-up, 0); }
 }
 
+/* 캐리에어 카드(창문 영상): 호버로 위쪽 52%만 남을 때 아래 글씨 부분은 내려 보내고, 창문이 잘리지 않게 살짝 줄여 남은 칸 가운데로 올림 */
+.ph-fit .slot-media { inset: 0 -18%; width: 136%; transform-origin: 50% 50%; transition: scale .6s var(--ease), translate .6s var(--ease); }
+@media (hover: hover) and (min-width: 641px) {
+  .wall[data-view="grid"] .card:hover .ph-fit .slot-media,
+  .wall[data-view="grid"] .card:focus-within .ph-fit .slot-media,
+  .related .card:hover .ph-fit .slot-media,
+  .related .card:focus-within .ph-fit .slot-media { scale: .74; translate: 0 -24%; }
+}
+
 /* 푸러블 카드(로고 + 비눗방울): 호버로 아래가 잘릴 때 로고가 남는 위쪽 52%의 가운데로 올라감 (아케이 로고와 같은 방식) */
-.ph-hero .slot-media, .ph-hero .hero-sparkle { transition: translate .6s var(--ease); }
+.ph-hero .slot-media, .ph-hero .hero-sparkle, .ph-hero .hero-glow { transition: translate .6s var(--ease); }
 .ph-hero .hs-star { width: calc(15px * var(--z)); }  /* 카드에서는 별을 조금 작게 */
 @media (hover: hover) and (min-width: 641px) {
   .wall[data-view="grid"] .card:hover .ph-hero .slot-media,
   .wall[data-view="grid"] .card:focus-within .ph-hero .slot-media,
   .wall[data-view="grid"] .card:hover .ph-hero .hero-sparkle,
-  .wall[data-view="grid"] .card:focus-within .ph-hero .hero-sparkle { translate: 0 -21%; }
+  .wall[data-view="grid"] .card:focus-within .ph-hero .hero-sparkle ,
+  .wall[data-view="grid"] .card:hover .ph-hero .hero-glow,
+  .wall[data-view="grid"] .card:focus-within .ph-hero .hero-glow { translate: 0 -21%; }
   .related .card:hover .ph-hero .slot-media,
   .related .card:focus-within .ph-hero .slot-media,
   .related .card:hover .ph-hero .hero-sparkle,
-  .related .card:focus-within .ph-hero .hero-sparkle { translate: 0 -21%; }
+  .related .card:focus-within .ph-hero .hero-sparkle ,
+  .related .card:hover .ph-hero .hero-glow,
+  .related .card:focus-within .ph-hero .hero-glow { translate: 0 -21%; }
   .related .card:hover .lm-logo,
   .related .card:focus-within .lm-logo { translate: 0 var(--lm-up, 0); }
 }

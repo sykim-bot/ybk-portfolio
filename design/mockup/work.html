@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700&family=Archivo:wdth,wght@125,700;125,800;125,900&family=Fredoka:wght@500;600;700&family=Cinzel:wght@400;600;700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="styles.css?v=12171701">
-<link rel="stylesheet" href="work.css?v=12171701">
+<link rel="stylesheet" href="styles.css?v=12210040">
+<link rel="stylesheet" href="work.css?v=12210040">
+<link rel="stylesheet" href="https://use.typekit.net/bgk8xdk.css"><!-- Adobe Fonts: Sui Generis (08 포르만) -->
 </head>
 <body class="work-page">
 
@@ -132,14 +133,14 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="work-data.js?v=12171701"></script>
-<script src="img-slots.js?v=12171701"></script>
-<script src="reel.js?v=12171701"></script>
-<script src="guide.js?v=12171701"></script>
-<script src="artist.js?v=12171701"></script>
-<script src="pooh-motion.js?v=12171701"></script>
-<script src="samure-fx.js?v=12171701"></script>
-<script src="logo-motion.js?v=12171701"></script>
+<script src="work-data.js?v=12210040"></script>
+<script src="img-slots.js?v=12210040"></script>
+<script src="reel.js?v=12210040"></script>
+<script src="guide.js?v=12210040"></script>
+<script src="artist.js?v=12210040"></script>
+<script src="pooh-motion.js?v=12210040"></script>
+<script src="samure-fx.js?v=12210040"></script>
+<script src="logo-motion.js?v=12210040"></script>
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const id = new URLSearchParams(location.search).get('id') || '01';
@@ -148,13 +149,17 @@
 
   document.title = `${w.title} — YBK Design Studio`;
   document.body.style.setProperty('--accent', w.accent);
+  if (w.accentFg) document.body.style.setProperty('--accent-fg', w.accentFg);  // 진한 포인트색(캐리에어 남색)은 글자를 흰색으로
   document.querySelector('[data-f="name"]').textContent = w.name;
   document.querySelector('[data-f="tags"]').innerHTML = w.tags.map(t => `<span>${t}</span>`).join('');
   document.querySelector('[data-f="lead"]').innerHTML = w.lead;
   document.querySelector('[data-f="body"]').textContent = w.body;
   if (w.credits) document.querySelector('[data-f="credits"]').innerHTML = w.credits;
   if (w.creditsLabel) document.querySelector('[data-f="creditsLabel"]').textContent = w.creditsLabel;
+  if (w.stores) document.querySelector('.w-credits').insertAdjacentHTML('afterend', `<ul class="w-social w-stores">${w.stores.map((s, k) => `<li><p><b>${k ? '' : (w.storesLabel || 'Store')}</b><span>${s}</span></p></li>`).join('')}</ul>`);
+  if (w.social) (document.querySelector('.w-stores') || document.querySelector('.w-credits')).insertAdjacentHTML('afterend', `<ul class="w-social">${w.social.map(([k, id, url]) => `<li><a href="${url}" target="_blank" rel="noopener"><b>${k}</b><span>${id}</span><i aria-hidden="true">↗</i></a></li>`).join('')}</ul>`);
   if (w.panelBg) document.querySelector('.panel').style.background = w.panelBg;
+  if (w.panelDark) document.querySelector('.panel').classList.add('panel--dark');  // 어두운 설명 칸: 글씨 흰색
 
   // 사진 채우기: 폴더에 있는 파일만 빈 칸을 대신함
   // 대표 이미지 바탕색을 미리 깔아, 이미지가 뜨기 전 검은 빈 칸·이름 글자가 비치지 않게 함
@@ -178,6 +183,22 @@
       }).join('') + '</div>';
       document.querySelector('.hero').appendChild(hb);
     }
+    // 대표 이미지 달걀 옆 반짝이 (살룸) — 이미지 안 달걀 위치에 맞춰 놓고 반짝반짝
+    if (ok && w.heroTwinkle) {
+      const portrait = matchMedia('(max-aspect-ratio: 1/1)').matches, [iw, ih, cx, cy, er] = portrait ? w.heroTwinkle.m : w.heroTwinkle.pc;
+      const ht = document.createElement('div'); ht.className = 'hero-twinkle' + (portrait ? ' is-cover' : ''); ht.setAttribute('aria-hidden', 'true');
+      const spots = [[-1.38, -.78, .3, 0], [1.3, -.96, .36, .5], [1.5, .18, .2, 1.1], [-1.46, .34, .18, 1.6], [.5, -1.34, .12, .8], [-.84, -1.28, .1, 1.3], [1.06, .72, .1, 1.9]];
+      ht.innerHTML = `<div class="ht-box" style="--ar:${iw} / ${ih};--arn:${iw / ih}">` + spots.map(([dx, dy, z, o], k) =>
+        `<i class="ht-star${k > 3 ? ' is-dot' : ''}" style="left:${((cx + dx * er) / iw * 100).toFixed(2)}%;top:${((cy + dy * er) / ih * 100).toFixed(2)}%;width:${(z * er / iw * 100).toFixed(2)}%;--o:-${o}s;--d:${2.2 + (k % 3) * .4}s"></i>`).join('') + '</div>';
+      document.querySelector('.hero').appendChild(ht);
+    }
+    // 로고 금테를 따라 날카로운 반사광이 스치는 효과 (포르만) — heroGlow: [이미지W, 이미지H, 중심x, 중심y, 마스크W, 마스크H] (마스크는 국기 띠 뺀 방패 + 여백)
+    if (ok && w.heroGlow) {
+      const portrait = matchMedia('(max-aspect-ratio: 1/1)').matches, [iw, ih, cx, cy, lw, lh] = portrait ? w.heroGlow.m : w.heroGlow.pc;
+      const hg = document.createElement('div'); hg.className = 'hero-twinkle hero-glow'; hg.setAttribute('aria-hidden', 'true');
+      hg.innerHTML = `<div class="ht-box" style="--ar:${iw} / ${ih};--arn:${iw / ih}"><div class="hg-logo" style="left:${((cx - lw / 2) / iw * 100).toFixed(3)}%;top:${((cy - lh / 2) / ih * 100).toFixed(3)}%;width:${(lw / iw * 100).toFixed(3)}%;height:${(lh / ih * 100).toFixed(3)}%;--rim:url('../../assets/work/${w.id}/glow-rim.png');--halo:url('../../assets/work/${w.id}/glow-halo.png')"><i class="hg-halo hg-l"><b></b></i><i class="hg-halo hg-r"><b></b></i><i class="hg-run hg-l"><b></b></i><i class="hg-run hg-r"><b></b></i></div></div>`;
+      document.querySelector('.hero').appendChild(hg);
+    }
     // 대표 이미지 위 반짝이 (사뮤르) — samure-fx.js
     if (ok && w.heroSparkle && window.addSparkle) addSparkle(document.querySelector('.hero'), matchMedia('(max-aspect-ratio: 1/1)').matches ? 11 : 26);  // 폰(세로 화면)은 화면이 좁아 반짝이를 절반 이하로
     // 세로 화면(모바일): 가로 대표 이미지 대신 세로 3:5 컷(card.jpg, 없으면 그대로)으로 화면을 꽉 채움 — 모든 작업 공통
@@ -191,6 +212,17 @@
       };
       const tryLoad = (list) => { if (!list.length) return unwait(); const p = new Image(); p.onload = () => use(p.src); p.onerror = () => tryLoad(list.slice(1)); p.src = base + list[0]; };
       tryLoad(w.heroPortrait ? [w.heroPortrait] : ['hero-m.jpg', 'card.jpg']);
+    } else if (m && m.tagName === 'VIDEO') {
+      // 대표 영상: 세로 화면에서는 로고가 잘리지 않게 세로 영상(card.mp4)으로 바꿔 끼움
+      const h = document.querySelector('.hero'), wide = m.src, tall = `../../assets/work/${w.id}/${w.heroTall || 'card.mp4'}`;  // heroTall: 세로 화면 전용 대표 영상
+      fetch(tall, { method: 'HEAD' }).then(r => {
+        if (!r.ok) return unwait();
+        const mq = matchMedia('(max-aspect-ratio: 1/1)');
+        const apply = () => { const want = mq.matches ? tall : wide; h.classList.toggle('hero-portrait', mq.matches);
+          const poster = h.querySelector('img.slot-media'); if (poster) { const tp = (w.heroTall || 'card.mp4').replace('.mp4', '.jpg'); poster.src = mq.matches ? poster.src.replace(/hero\.jpg/, tp) : poster.src.replace(tp, 'hero.jpg'); }
+          if (!m.src.endsWith(want.split('/').pop())) { m.src = want; m.play().catch(() => {}); } unwait(); };
+        mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply); apply();
+      }).catch(unwait);
     } else unwait();
     if (!m || m.tagName !== 'IMG') return;
     // 사진 위·아래 가장자리 평균색을 뽑아, 세로 화면에서 남는 공간을 이음새 없이 채움
@@ -211,10 +243,114 @@
     if (w.roll.contain) g.classList.add('g-roll--contain');
     g.setAttribute('aria-label', `자동으로 흐르는 사진 ${w.roll.n}장 (마우스를 올리면 멈춤)`);
   }
+  // 오브젝트 일러스트 띠: 마지막 사진 줄을 얇은 일러스트 슬라이드로 바꿈
+  if (w.objRoll) {
+    const g = document.querySelector('.g-roll'), t = g.querySelector('.g-roll-track');
+    g.classList.add('g-roll--obj');
+    if (w.objRoll.bg) g.style.setProperty('--obj-bg', w.objRoll.bg);
+    t.innerHTML = w.objRoll.icons.map(n => `<figure class="g g-obj" data-slot="obj"><img src="../../assets/work/${w.id}/objects/ic-${n}.png" alt="" decoding="async"></figure>`).join('');
+    g.setAttribute('aria-label', `${w.title} 패키지 오브젝트 일러스트 ${w.objRoll.icons.length}종 (자동으로 흐름)`);
+  }
+  // 05 살룸: 워드마크 사이로 달걀이 굴러가는 띠 · 스크롤 속도·방향에 반응(빨리 내리면 빨리, 올리면 거꾸로) · 손가락/마우스로 밀 수도 있음
+  if (w.eggRoll && w.eggRoll.mode !== 'drop') {
+    const g = document.querySelector('.g-roll'), t = g.querySelector('.g-roll-track');
+    g.className = 'g-roll g-roll--egg';
+    g.style.setProperty('--egg-bg', w.eggRoll.bg);
+    const base = `../../assets/work/${w.id}/objects/`;
+    t.innerHTML = [...w.eggRoll.eggs, ...w.eggRoll.eggs, ...w.eggRoll.eggs, ...w.eggRoll.eggs].map(n => `<span class="er-w"><img src="${base}wordmark.png" alt="" decoding="async"></span><span class="er-e"><img src="${base}ic-${n}.png" alt="" decoding="async"></span>`).join('');
+    // 띠가 얇아져 한 벌로는 넓은 화면을 못 채움 → 4벌 이어 붙임(복제까지 8벌)
+    g.setAttribute('aria-label', `${w.title} 워드마크와 굴러가는 달걀 캐릭터 띠`);
+  }
+  // 05 살룸 (drop): 칸에 들어오면 달걀이 위에서 톡톡 떨어져 쌓임 · 잡아서 던지기, 빈 곳을 누르면 근처 달걀이 통 튐
+  if (w.eggRoll && w.eggRoll.mode === 'drop') {
+    const old = document.querySelector('.g-roll'), base = `../../assets/work/${w.id}/objects/`;
+    const box = document.createElement('div');
+    box.className = 'egg-drop'; box.style.setProperty('--egg-bg', w.eggRoll.bg);
+    box.setAttribute('role', 'img'); box.setAttribute('aria-label', `${w.title} 워드마크 위로 떨어지는 달걀 캐릭터 (잡아서 던질 수 있음)`);
+    box.innerHTML = `<img class="ed-mark" src="${base}wordmark.png" alt="">`;
+    old.replaceWith(box);
+    const small = matchMedia('(max-width: 760px)').matches, N = small ? 8 : 14;
+    const kinds = w.eggRoll.eggs, eggs = [];
+    for (let k = 0; k < N; k++) {
+      const el = document.createElement('img'); el.className = 'ed-egg'; el.alt = ''; el.draggable = false;
+      el.src = `${base}ic-${kinds[k % kinds.length]}.png`; box.appendChild(el);
+      eggs.push({ el, x: 0, y: -999, vx: 0, vy: 0, a: 0, r: 50, live: false });
+    }
+    let W = 0, H = 0;
+    const size = () => { W = box.clientWidth; H = box.clientHeight; const d = Math.max(58, Math.min(124, W * (small ? .2 : .085)));
+      eggs.forEach(e => { e.r = d / 2 * .94; e.el.style.width = e.el.style.height = d + 'px'; }); };
+    size(); addEventListener('resize', size);
+    const draw = e => { e.el.style.transform = `translate3d(${e.x - e.el.offsetWidth / 2}px,${e.y - e.el.offsetHeight / 2}px,0) rotate(${e.a}rad)`; };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { eggs.forEach((e, k) => { e.live = true; e.x = (k + .5) * (W / N); e.y = H - e.r; draw(e); }); }
+    else {
+      let on = false, started = false, last = 0, drag = null;
+      const spawn = k => { const e = eggs[k]; e.live = true; e.x = e.r + Math.random() * (W - 2 * e.r); e.y = -e.r - 10; e.vx = (Math.random() - .5) * 240; e.vy = 0; e.a = Math.random() * 6; };
+      const step = dt => {
+        const G = 2600;
+        eggs.forEach(e => { if (!e.live || e === drag?.e) return;
+          e.vy += G * dt; e.x += e.vx * dt; e.y += e.vy * dt;
+          if (e.y > H - e.r) { e.y = H - e.r; e.vy = e.vy > 120 ? -e.vy * .38 : 0; e.vx *= .985; }
+          if (e.x < e.r) { e.x = e.r; e.vx = Math.abs(e.vx) * .5; } if (e.x > W - e.r) { e.x = W - e.r; e.vx = -Math.abs(e.vx) * .5; }
+          if (e.y < -600) e.y = -600; });
+        for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const a = eggs[i], b = eggs[j]; if (!a.live || !b.live) continue;
+          let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, m = a.r + b.r; if (d >= m) continue;
+          const nx = dx / d, ny = dy / d, o = m - d, fa = drag?.e === a ? 0 : drag?.e === b ? 1 : .5;
+          a.x -= nx * o * fa; a.y -= ny * o * fa; b.x += nx * o * (1 - fa); b.y += ny * o * (1 - fa);
+          const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+          if (vn < 0) { const im = -1.3 * vn / 2; if (fa) { a.vx -= im * nx; a.vy -= im * ny; } if (fa !== 1) { b.vx += im * nx; b.vy += im * ny; } } }
+        eggs.forEach(e => { if (e.live && e !== drag?.e) e.a += e.vx * dt / e.r; });
+      };
+      const tick = now => { if (!on) return; let dt = Math.min(.04, (now - last) / 1000); last = now;
+        for (let s = 0; s < 3; s++) step(dt / 3); eggs.forEach(e => e.live && draw(e)); requestAnimationFrame(tick); };
+      new IntersectionObserver(es => { on = es[0].isIntersecting; if (!on) return;
+        if (!started) { started = true; eggs.forEach((_, k) => setTimeout(() => spawn(k), 260 + k * 170)); }
+        last = performance.now(); requestAnimationFrame(tick); }, { threshold: .35 }).observe(box);
+      // 잡아서 던지기
+      eggs.forEach(e => e.el.addEventListener('pointerdown', ev => { if (!e.live) return; ev.preventDefault(); e.el.setPointerCapture(ev.pointerId);
+        const r = box.getBoundingClientRect(); drag = { e, ox: e.x - (ev.clientX - r.left), oy: e.y - (ev.clientY - r.top), px: ev.clientX, py: ev.clientY, t: performance.now() };
+        e.el.classList.add('is-held'); }));
+      box.addEventListener('pointermove', ev => { if (!drag) return; const r = box.getBoundingClientRect(), now = performance.now(), dtm = Math.max(8, now - drag.t);
+        const e = drag.e, nx = ev.clientX - r.left + drag.ox, ny = ev.clientY - r.top + drag.oy;
+        e.vx = (ev.clientX - drag.px) / dtm * 1000; e.vy = (ev.clientY - drag.py) / dtm * 1000;
+        e.x = Math.max(e.r, Math.min(W - e.r, nx)); e.y = Math.min(H - e.r, ny); e.a += (ev.clientX - drag.px) / e.r;
+        drag.px = ev.clientX; drag.py = ev.clientY; drag.t = now; });
+      const drop = () => { if (!drag) return; const e = drag.e; e.vx = Math.max(-3200, Math.min(3200, e.vx)); e.vy = Math.max(-3200, Math.min(3200, e.vy));
+        e.el.classList.remove('is-held'); drag = null; };
+      box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop); box.addEventListener('lostpointercapture', drop);
+      // 빈 곳을 누르면 근처 달걀이 통 튐
+      box.addEventListener('click', ev => { if (ev.target.classList.contains('ed-egg')) return; const r = box.getBoundingClientRect(), cx = ev.clientX - r.left;
+        eggs.forEach(e => { const d = Math.abs(e.x - cx); if (e.live && d < W * .3) { e.vy = -1100 * (1 - d / (W * .3)) - 200; e.vx += (e.x - cx) * 2; } }); });
+    }
+  }
   // 롤링 줄: 6칸을 한 번 더 복제해 끊김 없이 이어 흐르게 함 (복제본은 스크린리더에서 숨김)
   document.querySelectorAll('.g-roll-track').forEach(t => [...t.children].forEach(f => {
     const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); t.appendChild(c);
   }));
+  if (w.eggRoll && w.eggRoll.mode !== 'drop' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const g = document.querySelector('.g-roll--egg'), t = g.querySelector('.g-roll-track');
+    const eggs = [...t.querySelectorAll('.er-e img')];
+    let x = 0, dir = 1, boost = 0, lastY = scrollY, last = performance.now(), on = false, drag = null;
+    const BASE = 46; // 기본 속도(px/s)
+    addEventListener('scroll', () => { const dy = scrollY - lastY; lastY = scrollY; if (dy) dir = dy > 0 ? 1 : -1; boost = Math.max(-1600, Math.min(1600, boost + dy * 9)); }, { passive: true });
+    g.addEventListener('pointerdown', e => { drag = { x: e.clientX, t: performance.now() }; g.setPointerCapture(e.pointerId); });
+    g.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, now = performance.now();
+      x += dx; boost = -dx / Math.max(8, now - drag.t) * 1000 * 0.6; if (dx) dir = dx < 0 ? 1 : -1; drag = { x: e.clientX, t: now }; });
+    const end = () => { drag = null; }; g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+    new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) { last = performance.now(); requestAnimationFrame(tick); } }).observe(g);
+    function tick(now) {
+      if (!on) return;
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!drag) x -= (dir * BASE + boost) * dt;
+      boost *= Math.pow(0.08, dt); // 스크롤 가속은 금방 잦아듦
+      const half = t.scrollWidth / 2; if (half > 0) { x %= half; if (x > 0) x -= half; }
+      t.style.transform = `translate3d(${x}px,0,0)`;
+      const r = (eggs[0] && eggs[0].offsetHeight / 2) || 50;
+      const ang = x / r; // 굴러간 거리 = 반지름 × 각도
+      eggs.forEach(im => im.style.transform = `rotate(${ang}rad)`);
+      requestAnimationFrame(tick);
+    }
+  }
   const order = ['g01', 'g02', 'g03', 'g04', 'g05', 'g06', 'g07'];
   // 칸 이름을 먼저 붙여 두고(틀을 바꿔도 이름이 밀리지 않게)
   [...document.querySelectorAll('.gallery .g')].forEach((el, k) => {
@@ -227,6 +363,11 @@
     row.className = 'g-row g-3';
     row.innerHTML = ['g02', 'g03', 'g03b'].map((n, k) => `<figure class="g g-sq ph-light" data-slot="${n}"><span>0${k + 2} · 정사각</span></figure>`).join('');
   }
+  // 작업별 추가 칸: 지정한 칸 앞에 새 칸을 끼움 (예: 05 살룸 패키지 목업 → 가이드 앞)
+  (w.extraSlots || []).forEach(x => {
+    const ref = document.querySelector(`.gallery [data-slot="${x.before}"]`);
+    ref?.insertAdjacentHTML('beforebegin', `<figure class="g ${x.cls} ph-light" data-slot="${x.slot}"><span>${x.slot}</span></figure>`);
+  });
   // 작업별 브랜드 가이드 칸: 04 영상 아래에 가로 4:3 칸 추가
   if (w.guideAfter) {
     const after = document.querySelector(`.gallery [data-slot="${w.guideAfter}"]`);
@@ -261,6 +402,15 @@
     dp.querySelector('.dp-product').innerHTML = `<span>Product</span>${d.product}`;
     if (d.bg) dp.style.background = d.bg;
     if (d.bar) dp.style.setProperty('--dp-bar', d.bar);
+    if (d.dark) dp.classList.add('dp--dark');  // 어두운 배경: 글씨를 흰색으로
+  }
+  // 작업별로 빈 칸 줄 통째로 빼기: 'row3' = 05~07 정사각 줄, 'slider' = 큰 슬라이드
+  if (w.drop) {
+    if (w.drop.includes('row3')) { const rows = [...document.querySelectorAll('.gallery-rest > .g-3')]; rows[rows.length - 1]?.remove(); }
+    if (w.drop.includes('detail')) document.querySelector('.dp')?.remove();  // 상세페이지가 아직 없는 작업
+    if (w.drop.includes('wide')) document.querySelector('.gallery > .g-16x9')?.remove();  // 맨 위 가로 칸을 쓰지 않는 작업
+    if (w.drop.includes('roll')) document.querySelector('.g-roll')?.remove();  // 흐르는 사진 줄을 채울 사진이 없는 작업
+    if (w.drop.includes('slider')) document.querySelector('.g-slider:not(.g-slider-3)')?.closest('.g-slider-wrap')?.remove();
   }
   // 작업별 틀 바꾸기: 큰 슬라이드 → 넘기지 않는 고정 두 칸 (슬라이드 1·2)
   if (w.bigSlider === 'fixed2') {
@@ -292,16 +442,57 @@
       <button class="g-arrow g-next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
     r3.replaceWith(wrap);
   }
+  // 로고 점프 칸: 평소엔 주황 바탕 작은 로고, 마우스를 올리거나 누르면 바탕이 크림으로 바뀌고
+  // 로고가 칸을 넘칠 만큼 커지며 글자마다 따로 기울고 튀었다가 제자리로 (폰은 화면에 들어올 때 한 번 + 누를 때)
+  function mountLogoJump(el, w) {
+    const j = w.logoJump, src = `../../assets/work/${w.id}/jump-logo.png`;
+    const pose = [[-10, -5, 1.18], [8, 7, .86], [-5, -3, 1.24], [8, 8, .9], [-8, -7, 1.14], [6, 5, .86], [-8, -3, 1.1], [10, 6, .92]];
+    el.classList.remove('ph', 'ph-light'); el.classList.add('lj'); el.style.setProperty('--lj-bg', j.bg); el.style.setProperty('--lj-alt', j.alt);
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', `${w.title} 로고`);
+    el.innerHTML = `<div class="lj-word" style="--ar:${j.w}/504">` + j.cuts.map(([a, b], k) => {
+      const cw = b - a + 1, p = pose[k % pose.length];
+      return `<i style="left:${a / j.w * 100}%;width:${cw / j.w * 100}%;--m:url('${src}');--ms:${j.w / cw * 100}% 100%;--mp:${a / (j.w - cw) * 100}% 0;--r:${p[0]}deg;--y:${p[1]}%;--s:${p[2]};--d:${k * 18}ms"></i>`;
+    }).join('') + `</div>`;
+    const play = () => { if (el.classList.contains('is-pop')) return; el.classList.add('is-pop'); };
+    el.querySelector('.lj-word').addEventListener('animationend', e => { if (e.animationName === 'ljWord') el.classList.remove('is-pop'); });
+    el.addEventListener('mouseenter', play); el.addEventListener('click', play);
+    if (matchMedia('(hover: none)').matches) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setTimeout(play, 400); io.disconnect(); } }), { threshold: .6 });
+      io.observe(el);
+    }
+  }
   [...document.querySelectorAll('.gallery .g')].forEach(el => { try {  // 한 칸에서 오류가 나도 나머지 칸은 계속 채움
     const slot = el.dataset.slot;
+    if (slot === 'obj') return;  // 오브젝트 일러스트 띠는 이미 채워짐
     if (w.pos && w.pos[slot]) el.style.setProperty('--o', w.pos[slot]); // 작업별 사진 자르기 위치
     if (slot === 'g01' && window.mountPoohMotion && mountPoohMotion(el, w.id)) { /* 캐릭터 모션 */ }
     else if (slot === 'g01') mountReel(el, w.id).then(ok => { if (!ok) fillSlot(el, w.id, slot, `${w.title} ${slot}`); });
     else if (slot === 'guide' && window.mountGuide && mountGuide(el, w.id)) { /* 브랜드 가이드 카드 */ }
     else if (slot === 'g04' && window.mountArtist && mountArtist(el, w.id)) { /* 작가 소개 카드 */ }
     else if (slot === 'g04' && !w.guideAfter && window.mountGuide && mountGuide(el, w.id)) { /* 브랜드 가이드 카드 */ }
+    else if (w.logoJump && slot === w.logoJump.slot) mountLogoJump(el, w);
     else fillSlot(el, w.id, slot, `${w.title} ${slot}`);
   } catch (err) { console.error(err); fillSlot(el, w.id, el.dataset.slot, `${w.title} ${el.dataset.slot}`); } });
+
+  // 일러스트 칸(사뮤르 05·06): 마우스를 올리면 그림 속 꽃과 같은 분홍 꽃·꽃잎·잎이 흩날림 (폰은 화면에 들어오면 잠깐)
+  document.querySelectorAll('.gallery .g-art').forEach((el, n) => {
+    const FL = '<svg viewBox="-12 -12 24 24"><g fill="#F9C3D3" stroke="#D9577C" stroke-width=".9">' + [0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-6" rx="4.4" ry="6" transform="rotate(${a})"/>`).join('') + '</g><circle r="2.6" fill="#E85A84"/><circle r="1.1" fill="#FFE3A3"/></svg>';
+    const PT = '<svg viewBox="-6 -9 12 18"><path d="M0 -8C5 -4 5 4 0 8C-5 4 -5 -4 0 -8Z" fill="#F7B3C7" stroke="#D9577C" stroke-width=".8"/></svg>';
+    const LF = '<svg viewBox="-6 -9 12 18"><path d="M0 -8C5 -3 4 5 0 8C-4 5 -5 -3 0 -8Z" fill="#5CC497" stroke="#2E8C66" stroke-width=".8"/><path d="M0 -6V6" stroke="#2E8C66" stroke-width=".6"/></svg>';
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    // 05는 손바닥 위에서 위로 피어오르고, 06은 머리 둘레에서 옆으로 흩날림
+    const from = n === 0 ? { x: [24, 44], y: [40, 52], dx: [-26, 14], dy: [-48, -22] } : { x: [24, 72], y: [16, 40], dx: [-30, 30], dy: [-10, 34] };
+    let html = '<div class="pf-layer" aria-hidden="true">';
+    for (let k = 0; k < 22; k++) {
+      const kind = k % 5 === 0 ? LF : k % 3 === 0 ? FL : PT, sz = kind === FL ? rnd(4.2, 6.4) : rnd(2.2, 3.6);
+      html += `<i class="pf" style="left:${rnd(...from.x)}%;top:${rnd(...from.y)}%;width:${sz}cqw;--dx:${rnd(...from.dx)}cqw;--dy:${rnd(...from.dy)}cqw;--r:${rnd(-260, 260)}deg;--t:${rnd(3.4, 5.6)}s;--d:${-rnd(0, 5.6)}s">${kind}</i>`;
+    }
+    el.insertAdjacentHTML('beforeend', html + '</div>');
+    if (matchMedia('(hover: none)').matches) {
+      const io = new IntersectionObserver(es => es.forEach(e => el.classList.toggle('pf-on', e.isIntersecting)), { threshold: .55 });
+      io.observe(el);
+    }
+  });
 
   // 다른 작업 3개 (다음 순서)
   document.querySelector('.related-list').innerHTML = [1, 2, 3].map(k => {
@@ -343,6 +534,18 @@
       if (en.isIntersecting) { en.target.classList.add('is-shown'); io.unobserve(en.target); }
     }), { rootMargin: '0px 0px -12% 0px' });
     document.querySelectorAll('.gallery-rest > *').forEach(el => { el.classList.add('fade'); io.observe(el); });
+  }
+
+  // 달력 슬라이드 (푸러블): 갤러리 맨 아래에 표지 + 열두 달을 세로 장으로 넘겨 봄
+  if (w.calendar) {
+    const c = w.calendar, months = ['표지', '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+    const sec = document.createElement('section'); sec.className = 'cal'; sec.setAttribute('aria-label', `${w.title} ${c.title}`);
+    sec.innerHTML = `<div class="cal-head"><span class="dp-pill">${c.title}</span><p class="cal-desc">${c.desc}</p></div>
+      <div class="g-slider-wrap"><div class="g-slider g-slider-cal" tabindex="0" aria-label="달력 넘겨 보기 (드래그·가로 스크롤)">${Array.from({ length: c.n }, (_, k) =>
+        `<figure class="cal-pg"><img src="../../assets/work/${w.id}/cal/${String(k + 1).padStart(2, '0')}.jpg" alt="${w.title} ${c.title} ${months[k] || ''}" loading="lazy" decoding="async" draggable="false"></figure>`).join('')}</div>
+      <button class="g-arrow g-prev" type="button" aria-label="이전 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="g-arrow g-next" type="button" aria-label="다음 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+    const rest = document.querySelector('.gallery-rest'); rest.insertBefore(sec, rest.querySelector(':scope > .related'));  // 숨겨 둔 '다른 작업' 빈칸 앞에
   }
 
   // 슬라이더: 마우스로 끌어서 넘기기 · 화살표로 한 장씩 (페이지 안의 모든 슬라이더)

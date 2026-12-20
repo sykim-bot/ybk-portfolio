@@ -10,6 +10,7 @@
               '쿠키런: 브레이버스 TCG', '쿠키런: 브레이버스 TCG', '쿠키런: 브레이버스 TCG', '쿠키런: 브레이버스 TCG', '쿠키런: 브레이버스 TCG', '쿠키런: 브레이버스 TCG'],
       link: { text: 'Instagram @wedjigamja', href: 'https://www.instagram.com/wedjigamja/' },
       accent: '#C9647E',
+      avatar: { img: 'artist-avatar.png', pos: 'center', size: 'cover' },  // 인스타 프로필처럼 동그라미 안에 사뮤르 일러스트 얼굴
     },
   };
 
@@ -31,7 +32,7 @@
           return `
           <li${o.bg ? ` style="background:${o.bg}"` : ''}><img alt="${o.t}" loading="lazy" src="${base}${String(i + 1).padStart(2, '0')}.jpg" onerror="this.remove()"${o.fit ? ` style="object-fit:${o.fit}"` : ''}><span>${o.t}</span></li>`; }).join('')}
         </ul>
-        <p class="at-side" aria-hidden="true"><b>${a.name}</b><i>/</i><span>${a.role} · ${a.en}</span></p>
+        <p class="at-side" aria-hidden="true">${a.avatar ? `<em class="at-avatar" style="background-image:url('../../assets/work/${id}/${a.avatar.img}');background-position:${a.avatar.pos};background-size:${a.avatar.size}"></em>` : ''}<b>${a.name}</b><i class="at-bar"></i><span>${a.role} · ${a.en}</span></p>
         <a class="at-foot" href="${a.link.href}" target="_blank" rel="noopener">${a.link.text} ↗</a>
       </div>`;
     return true;
