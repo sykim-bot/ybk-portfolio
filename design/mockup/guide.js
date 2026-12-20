@@ -40,8 +40,8 @@
       colors: [
         { name: 'Lovel Pink', hex: 'F48BB4', fg: '#fff', grow: 1.6 },
         { name: 'Sky Blue', hex: '5ACDFE', fg: '#fff', grow: 1.3 },
-        { name: 'Honey Beige', hex: 'E6BE8A', fg: '#3B2418', grow: 1 },
-        { name: 'Cocoa', hex: '4A2E22', fg: '#fff', grow: .9 },
+        { name: 'Pink Check', hex: 'FBD5E4', fg: '#4A2E22', grow: 1, check: 'F48BB4' },  // 깅엄 체크: 같은 색을 반투명 가로·세로 줄로 겹침
+        { name: 'Sky Check', hex: 'C3EDFE', fg: '#4A2E22', grow: 1, check: '5ACDFE' },
         { name: 'Cream', hex: 'FFF7F0', fg: '#111', grow: .9, line: true },
       ],
     },
@@ -204,7 +204,7 @@
         </section>
         <section class="gd-color">
           <span class="gd-pill">Color</span>
-          <div class="gd-sw">${g.colors.map(c => `<div style="background:#${c.hex};color:${c.fg};flex-grow:${c.grow}"${c.line ? ' class="is-line"' : ''}><span>${c.name}</span><span>${c.hex}</span></div>`).join('')}</div>
+          <div class="gd-sw">${g.colors.map(c => `<div style="${c.check ? `--ck:#${c.check}33` : `background:#${c.hex}`};color:${c.fg};flex-grow:${c.grow}"${c.line || c.check ? ` class="${c.check ? 'is-check' : 'is-line'}"` : ''}><span>${c.name}</span><span>${c.hex}</span></div>`).join('')}</div>
         </section>
       </div>`;
     return true;
