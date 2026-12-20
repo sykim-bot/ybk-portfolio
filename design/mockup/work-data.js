@@ -38,10 +38,10 @@ window.WORKS = [
   { id: '05', name: 'SALOOM', title: '살룸', line: '삶을 담는 작은 공간', tags: ['Branding', 'Character', 'Motion'], accent: '#F6D429', heroBg: '#F6D429', panelBg: '#FFFFFF', row2: 'sq3', extraSlots: [{ slot: 'pkg', before: 'g04', cls: 'g-16x9' }], heroTwinkle: { pc: [2400, 1350, 1203, 611, 180], m: [900, 1950, 453, 917, 163] },
     drop: ['row3', 'slider', 'detail'],  // 사진·상세페이지가 아직 없어 05~07 줄, 큰 슬라이드, 상세페이지 칸은 뺌
     eggRoll: { eggs: ['sleepy', 'smile', 'kiss'], bg: '#F6D429' },  // 맨 끝: mode 'drop' = 떨어져 쌓이는 달걀(잡아 던지기) · mode 지우면 = 워드마크 사이로 굴러가는 띠(스크롤 반응)
-    lead: '살룸은 <b>삶을 담는 작은 공간</b>에서 출발한 라이프스타일 브랜드입니다. 하루가 머무는 자리를 세심한 도구로 정돈합니다.',
-    body: '반으로 자른 삶은 달걀을 굵은 먹선으로 그려 졸린 얼굴·웃는 얼굴·뽀뽀 얼굴 세 가지 표정을 담았고, 노른자의 노랑을 브랜드 컬러로 삼았습니다.',
+    lead: '살룸은 <b>일상의 작은 공간</b>에 편안함을 더하는 라이프스타일 브랜드입니다. 달걀을 모티브로 한 캐릭터와 <b>시그니처 옐로우</b> 컬러를 통해 친근하고 유쾌한 브랜드 아이덴티티를 구축했습니다.',
+    body: '볼드한 라인과 다양한 표정의 캐릭터를 활용하여 브랜드 특유의 위트를 표현하고, 그래픽부터 모션 콘텐츠까지 일관된 디자인으로 확장했습니다.',
     creditsLabel: 'SALOOM',
-    credits: 'A lifestyle brand born from the small spaces that hold our lives, thoughtfully tidying the places where each day unfolds. Its half-cut boiled egg character, drawn in bold ink lines with three moods — sleepy, smiling, and kissing — lends its yolk yellow to the brand color.' },
+    credits: 'A lifestyle brand that brings comfort and joy to everyday spaces. An egg-inspired character, expressive illustrations, and a signature yellow palette create a playful and approachable visual identity across graphic and motion design.' },
   // 06 캐리에어: 아케이 리유저블 백 자리를 바꿈. 제품 누끼 9장 + 로고(택에서 따서 공식 로고 색으로 칠함) · 문구는 초안
   { id: '06', name: 'KARRI AIR', title: '캐리에어', line: '여행을 더 가볍게', tags: ['Branding', 'Package', 'Travel'], accent: '#1D3274', accentFg: '#FFFFFF', heroBg: '#BFE4F7', panelBg: '#FFFFFF', heroTall: 'hero-m.mp4',
     drop: ['slider'],  // 큰 슬라이드 칸은 아직 없어 뺌
