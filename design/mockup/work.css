@@ -231,6 +231,7 @@
 .gd-type--wide { font-size: 4.9cqw; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }  /* 자폭 넓은 서체(Sui Generis) 한 줄로 */
 .gd-type-img { width: 66%; max-width: 37cqw; margin-bottom: 2cqw; }
 .gd-type-img img, .gd-sub img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.gd-tint { display: block; width: 100%; height: 100%; -webkit-mask: no-repeat left center / contain; mask: no-repeat left center / contain; }  /* 글자 이미지를 브랜드색으로 칠함 */
 .gd-sub { margin: 0 0 2cqw; width: 58%; max-width: 32cqw; }
 .gd-sub small { display: block; margin-bottom: .7cqw; font-size: 1.05cqw; color: #8C8C8C; }
 .gd-sub p { margin: 0; }

@@ -33,9 +33,9 @@
         { label: 'Character', img: '../../assets/work/02/guide-character.webp', bg: '#FFF7F0', fit: 'auto 90%', pos: 'right 12% bottom' },
       ],
       font: {
-        family: 'Fredoka', css: '"Fredoka", "Inter", sans-serif', stretch: '100%', color: '#F06EA0',
-        role: 'Display Font', weights: [['Medium', 500], ['SemiBold', 600], ['Bold', 700]],
-        desc: '<b>Fredoka</b> 둥글고 통통한 획이 곰 캐릭터의 말랑한 인상과 맞닿는<br>영문 디스플레이 서체.<br><b>한글은 Pretendard</b>로 또렷하게 받쳐 줍니다.',
+        family: 'Sandoll 오동통', css: '"Pretendard Variable", sans-serif', kind: 'Rounded Display Font',  // 산돌 오동통(유료)은 웹폰트로 못 올림 → 살룸 글자 이미지를 핑크로 칠해 씀
+        role: 'Logo · Display', weights: [['Basic', 400]], img: '../../assets/work/05/guide-font-odong.png', ratio: '2154 / 310', tint: '#F06EA0',
+        desc: '<b>Sandoll 오동통</b> 동글동글 통통한 획이 곰 캐릭터의<br>말랑하고 사랑스러운 인상과 맞닿는 메인 서체.',
       },
       colors: [
         { name: 'Lovel Pink', hex: 'F48BB4', fg: '#fff', grow: 1.6 },
@@ -191,7 +191,7 @@
           <span class="gd-pill">Font</span>
           <div class="gd-meta"><p>Aa<br>${g.font.kind || 'Sans Serif Font'}</p><p>${g.font.role}<br>${g.font.weights.map(([n, w]) => `<span style="font-family:${g.font.css.replace(/"/g, '&quot;')};font-stretch:${g.font.stretch};font-weight:${w}">${n}</span>`).join(' ')}</p></div>
           ${g.font.img
-            ? `<p class="gd-type gd-type-img" style="aspect-ratio:${g.font.ratio}"><img src="${g.font.img}" alt=""></p>`
+            ? `<p class="gd-type gd-type-img" style="aspect-ratio:${g.font.ratio}">${g.font.tint ? `<i class="gd-tint" style="background:${g.font.tint};-webkit-mask-image:url('${g.font.img}');mask-image:url('${g.font.img}')"></i>` : `<img src="${g.font.img}" alt="">`}</p>`
             : `<p class="gd-type${g.font.wide ? ' gd-type--wide' : ''}" style="font-family:${g.font.css.replace(/"/g, '&quot;')};font-stretch:${g.font.stretch}${g.font.color ? ';color:' + g.font.color : ''}">${g.font.family}</p>`}
           ${g.font.sub ? `<div class="gd-sub"><small>${g.font.sub.role}</small><p style="aspect-ratio:${g.font.sub.ratio}"><img src="${g.font.sub.img}" alt=""></p></div>` : ''}
           <p class="gd-desc">${g.font.desc}</p>
