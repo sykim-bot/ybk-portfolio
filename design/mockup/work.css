@@ -610,3 +610,11 @@
 @keyframes slLine { 0%, 100% { opacity: 0; } 35%, 70% { opacity: .9; } }
 @keyframes slHeart { 0% { opacity: 0; transform: translate(0, 0) scale(.2) rotate(0); } 18% { opacity: 1; transform: translate(calc(var(--hx, 5cqw) * .3), calc(var(--hy, -11cqw) * .3)) scale(1.15) rotate(calc(var(--hr, 10deg) * .5)); }
   70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--hx, 5cqw), var(--hy, -11cqw)) scale(.85) rotate(var(--hr, 10deg)); } }
+
+/* 05 살룸 영상 슬라이드: 흰 배경 영상에서도 화살표가 보이게 */
+.g-frames .g-arrow { color: #111; filter: none; }
+/* 사인펜 테두리 (w.pen) */
+.has-pen { position: relative; border-radius: 0 !important; }
+.has-pen > .pen { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.pen-line { fill: none; stroke: #111; stroke-linejoin: round; }
+.pen-out { fill: #fff; }  /* 선 바깥 모서리는 페이지 바탕색으로 가림 */

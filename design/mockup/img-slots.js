@@ -33,6 +33,20 @@
     if (en.isIntersecting && !reduce) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
   }), { threshold: 0.15 }) : null;
 
+  // data-play="hover" 칸: 첫 장면으로 멈춰 있다가 마우스를 올린 동안만 재생, 떼면 첫 장면으로 · 폰(마우스 없음)은 반 넘게 보일 때 재생
+  function hoverPlay(el, v) {
+    let t;
+    const on = () => { clearTimeout(t); const p = v.play(); if (p) p.catch(() => {}); };
+    const off = () => { v.pause(); v.classList.remove('is-playing'); clearTimeout(t); t = setTimeout(() => { v.currentTime = 0; }, 420); };  // 첫 장면 사진으로 서서히 바뀐 뒤 되감기
+    const touch = matchMedia('(hover: none)');
+    el.addEventListener('mouseenter', () => { if (!touch.matches) on(); });
+    el.addEventListener('mouseleave', () => { if (!touch.matches) off(); });
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { v.preload = 'auto'; o.disconnect(); } }, { rootMargin: '400px 0px' }).observe(el);  // 가까이 오면 미리 받아 두어 올리자마자 움직임
+    let seen = false;
+    new IntersectionObserver(es => { const now = es[es.length - 1].isIntersecting; if (now !== seen) { seen = now; if (touch.matches) now ? on() : off(); } }, { threshold: .5 }).observe(el);
+  }
+
   // 페이지에 직접 넣은 사진(가이드·롤 등)도 잠깐 실패하면 두 번까지 다시 불러오기
   document.addEventListener('error', e => {
     const im = e.target;
@@ -57,7 +71,8 @@
       v.setAttribute('aria-label', alt || ''); v.className = 'slot-media slot-video';
       v.addEventListener('playing', () => v.classList.add('is-playing'));
       el.prepend(v);
-      if (io) io.observe(v); else if (!reduce) v.play().catch(() => {});
+      if (el.dataset.play === 'hover') hoverPlay(el, v);
+      else if (io) io.observe(v); else if (!reduce) v.play().catch(() => {});
     }
     el.classList.add('has-media');
     return true;
