@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="design/mockup/styles.css?v=12212224">
-<link rel="stylesheet" href="design/mockup/work.css?v=12212224">
+<link rel="stylesheet" href="design/mockup/styles.css?v=12212250">
+<link rel="stylesheet" href="design/mockup/work.css?v=12212250">
 <style>.wall:not(.is-ready) { visibility: hidden; }  /* 열 배치가 끝나기 전 카드가 한 줄로 번쩍이지 않게 */</style>
 </head>
 <body>
@@ -122,11 +122,11 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="design/mockup/logo-snow.js?v=12212224"></script>
-<script src="design/mockup/img-slots.js?v=12212224"></script>
-<script src="design/mockup/logo-motion.js?v=12212224"></script>
-<script src="design/mockup/pooh-motion.js?v=12212224"></script>
-<script src="design/mockup/samure-fx.js?v=12212224"></script>
+<script src="design/mockup/logo-snow.js?v=12212250"></script>
+<script src="design/mockup/img-slots.js?v=12212250"></script>
+<script src="design/mockup/logo-motion.js?v=12212250"></script>
+<script src="design/mockup/pooh-motion.js?v=12212250"></script>
+<script src="design/mockup/samure-fx.js?v=12212250"></script>
 <script>
   const wall = document.querySelector('.wall');
   // 01 아케이 카드: 상세 페이지 릴과 같은 로고 모션
@@ -155,7 +155,7 @@
     // 상세 대표 이미지와 같은 금테 반사광 (card.jpg 1200×2000, 로고 중심 600,1000 · 마스크 658×747)
     const [iw, ih, cx, cy, lw, lh] = [1200, 2000, 600, 1000, 658.2, 746.5];
     const hg = document.createElement('div'); hg.className = 'hero-twinkle hero-glow'; hg.setAttribute('aria-hidden', 'true');
-    hg.innerHTML = `<div class="ht-box" style="--ar:${iw} / ${ih};--arn:${iw / ih}"><div class="hg-logo" style="left:${(cx - lw / 2) / iw * 100}%;top:${(cy - lh / 2) / ih * 100}%;width:${lw / iw * 100}%;height:${lh / ih * 100}%;--rim:url('assets/work/08/glow-rim.png');--halo:url('assets/work/08/glow-halo.png')"><i class="hg-halo hg-l"><b></b></i><i class="hg-halo hg-r"><b></b></i><i class="hg-run hg-l"><b></b></i><i class="hg-run hg-r"><b></b></i></div></div>`;
+    hg.innerHTML = `<div class="ht-box" style="--ar:${iw} / ${ih};--arn:${iw / ih}"><div class="hg-logo" style="left:${(cx - lw / 2) / iw * 100}%;top:${(cy - lh / 2) / ih * 100}%;width:${lw / iw * 100}%;height:${lh / ih * 100}%;--rim:url('/assets/work/08/glow-rim.png');--halo:url('/assets/work/08/glow-halo.png')"><i class="hg-halo hg-l"><b></b></i><i class="hg-halo hg-r"><b></b></i><i class="hg-run hg-l"><b></b></i><i class="hg-run hg-r"><b></b></i></div></div>`;
     porCard.appendChild(hg);
   }
   const cards = [...wall.querySelectorAll('.card')];

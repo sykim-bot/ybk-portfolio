@@ -270,8 +270,10 @@
   .gd-lt { height: 22cqw; border-radius: 3cqw; }
   .gd-lt:first-child { height: 30cqw; }
   .gd-lt small { font-size: 2.8cqw; left: 3cqw; top: 2.5cqw; }
+  .gd-lt-img:not(:first-child) { height: 27cqw; }  /* 작은 로고 칸: 라벨 자리를 위에 비워 그림과 겹치지 않게 */
+  .gd-lt-img:not(:first-child):not([style*="cover"]) { background-origin: content-box !important; padding: 6cqw 0 0; }
   .gd-sw { margin-top: 5cqw; height: auto; flex-wrap: wrap; gap: 2cqw; }
-  .gd-sw > div { flex: 1 1 40%; height: 24cqw; border-radius: 3cqw; padding: 3cqw; font-size: 3.1cqw; }
+  .gd-sw > div { flex: 1 1 40%; flex-grow: 1 !important; height: 24cqw; border-radius: 3cqw; padding: 3cqw; font-size: 3.1cqw; }
   .gd-sw > div:first-child { flex-basis: 100%; }
 }
 
@@ -458,12 +460,13 @@
 /* 옆면만: 가장자리에서 안쪽으로 부드럽게 사라지는 가로 마스크 (딱 잘리지 않게) */
 .hg-l { --side: linear-gradient(to right, #000 0 17%, transparent 30%); }
 .hg-r { --side: linear-gradient(to left, #000 0 17%, transparent 30%); }
-.hg-logo b { position: absolute; left: 0; right: 0; top: 0; height: 34%; will-change: transform;
+/* 요소는 그대로 두고 배경 위치만 움직임 + 마스크 가장자리보다 안쪽에만 그림: 끝줄에서 마스크가 빠져 가는 줄이 비치는 것 방지 (크롬 가로줄·사파리 세로줄) */
+.hg-logo b { position: absolute; inset: 2.5%;
   animation: hgSlide 5.6s cubic-bezier(.45,0,.55,1) infinite alternate; }
 .hg-r b { animation-delay: -2.8s; }  /* 오른쪽은 반 박자 엇갈려 */
-.hg-run b { background: linear-gradient(to bottom, transparent, rgba(255,232,186,.35) 30%, rgba(255,246,222,.95) 46%, #fff 50%, rgba(255,246,222,.95) 54%, rgba(255,232,186,.35) 70%, transparent); }
-.hg-halo b { background: linear-gradient(to bottom, transparent, rgba(255,210,130,.25) 32%, rgba(255,232,180,.8) 50%, rgba(255,210,130,.25) 68%, transparent); }
-@keyframes hgSlide { from { transform: translateY(-60%); } to { transform: translateY(254%); } }
+.hg-run b { background: linear-gradient(to bottom, transparent, rgba(255,232,186,.35) 30%, rgba(255,246,222,.95) 46%, #fff 50%, rgba(255,246,222,.95) 54%, rgba(255,232,186,.35) 70%, transparent) 0 0 / 100% 34% no-repeat; }
+.hg-halo b { background: linear-gradient(to bottom, transparent, rgba(255,210,130,.25) 32%, rgba(255,232,180,.8) 50%, rgba(255,210,130,.25) 68%, transparent) 0 0 / 100% 34% no-repeat; }
+@keyframes hgSlide { from { background-position: 0 -31%; } to { background-position: 0 131%; } }
 @media (prefers-reduced-motion: reduce) { .hero-glow { display: none; } }
 /* 대표 이미지 반짝이 (heroSparkle) — 사뮤르 */
 .hero-sparkle { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; container-type: size; }
