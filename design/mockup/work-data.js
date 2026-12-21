@@ -37,7 +37,8 @@ window.WORKS = [
   // 05 살룸: 사뮤르 오브제백 자리를 바꿈. 문구는 상세페이지 툴의 카피(삶을 담는 작은 공간) 기준 초안 → 확정 문구 받으면 교체
   { id: '05', name: 'SALOOM', title: '살룸', line: '삶을 담는 작은 공간', tags: ['Branding', 'Character', 'Motion'], accent: '#F6D429', heroBg: '#F6D429', panelBg: '#FFFFFF', row2: 'sq3', extraSlots: [{ slot: 'pkg', before: 'g04', cls: 'g-16x9' }], heroTwinkle: { pc: [2400, 1350, 1203, 611, 180], m: [900, 1950, 453, 917, 163] },
     drop: ['row3', 'slider', 'detail'],  // 사진·상세페이지가 아직 없어 05~07 줄, 큰 슬라이드, 상세페이지 칸은 뺌
-    eggRoll: { eggs: ['sleepy', 'smile', 'kiss'], bg: '#F6D429' },  // 맨 끝: mode 'drop' = 떨어져 쌓이는 달걀(잡아 던지기) · mode 지우면 = 워드마크 사이로 굴러가는 띠(스크롤 반응)
+    eggRoll: { eggs: ['sleepy', 'smile', 'kiss'], bg: '#F6D429' },
+    eggFx: { g02: 'sleep', g03: 'blush', g03b: 'hearts' },  // 정사각 세 칸: 마우스를 올리면(폰은 화면에 보이면) 자기 · 볼터치 · 하트 뿅뿅  // 맨 끝: mode 'drop' = 떨어져 쌓이는 달걀(잡아 던지기) · mode 지우면 = 워드마크 사이로 굴러가는 띠(스크롤 반응)
     lead: '살룸은 <b>일상의 작은 공간</b>에 편안함을 더하는 라이프스타일 브랜드입니다. 달걀을 모티브로 한 캐릭터와 <b>시그니처 옐로우</b> 컬러를 통해 친근하고 유쾌한 브랜드 아이덴티티를 구축했습니다.',
     body: '볼드한 라인과 다양한 표정의 캐릭터를 활용하여 브랜드 특유의 위트를 표현하고, 그래픽부터 모션 콘텐츠까지 일관된 디자인으로 확장했습니다.',
     creditsLabel: 'SALOOM',

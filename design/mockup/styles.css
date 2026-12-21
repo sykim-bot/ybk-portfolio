@@ -251,7 +251,7 @@ h1, h2, p, dl, dd { margin: 0; }
 /* 사진이 들어오면 빈 칸 가이드를 숨기고 사진으로 꽉 채움 */
 .has-media { position: relative; }
 .slot-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--o, 50% 50%); display: block; }
-.has-media > :not(.slot-media):not(.reel-stage):not(.gd):not(.at):not(.hero-sparkle):not(.hero-twinkle):not(.pf-layer) { visibility: hidden; }
+.has-media > :not(.slot-media):not(.reel-stage):not(.gd):not(.at):not(.hero-sparkle):not(.hero-twinkle):not(.pf-layer):not(.sl-fx) { visibility: hidden; }
 .card-img.has-media { border: 0; }
 /* 영상은 사진 위에 얹고, 실제로 재생이 시작되면 나타남 (사진이 없으면 바로 보임) */
 .slot-video { z-index: 1; }

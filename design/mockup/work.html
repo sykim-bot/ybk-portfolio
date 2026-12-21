@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700&family=Archivo:wdth,wght@125,700;125,800;125,900&family=Fredoka:wght@500;600;700&family=Cinzel:wght@400;600;700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="styles.css?v=12211137">
-<link rel="stylesheet" href="work.css?v=12211137">
+<link rel="stylesheet" href="styles.css?v=12211207">
+<link rel="stylesheet" href="work.css?v=12211207">
 <link rel="stylesheet" href="https://use.typekit.net/bgk8xdk.css"><!-- Adobe Fonts: Sui Generis (08 포르만) -->
 </head>
 <body class="work-page">
@@ -145,14 +145,14 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="work-data.js?v=12211137"></script>
-<script src="img-slots.js?v=12211137"></script>
-<script src="reel.js?v=12211137"></script>
-<script src="guide.js?v=12211137"></script>
-<script src="artist.js?v=12211137"></script>
-<script src="pooh-motion.js?v=12211137"></script>
-<script src="samure-fx.js?v=12211137"></script>
-<script src="logo-motion.js?v=12211137"></script>
+<script src="work-data.js?v=12211207"></script>
+<script src="img-slots.js?v=12211207"></script>
+<script src="reel.js?v=12211207"></script>
+<script src="guide.js?v=12211207"></script>
+<script src="artist.js?v=12211207"></script>
+<script src="pooh-motion.js?v=12211207"></script>
+<script src="samure-fx.js?v=12211207"></script>
+<script src="logo-motion.js?v=12211207"></script>
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const id = new URLSearchParams(location.search).get('id') || '01';
@@ -339,6 +339,29 @@
   document.querySelectorAll('.g-roll-track').forEach(t => [...t.children].forEach(f => {
     const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); t.appendChild(c);
   }));
+  // 터치 화면 모드에서 마우스로 끌어도 넘어가게 (손가락 스와이프는 브라우저가 처리)
+  if (matchMedia('(hover: none) and (pointer: coarse)').matches) document.querySelectorAll('.g-roll:not(.g-roll--egg)').forEach(g => {
+    let d = null;
+    g.addEventListener('dragstart', e => e.preventDefault());
+    g.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; d = { x: e.clientX, s: g.scrollLeft }; g.style.scrollSnapType = 'none'; });
+    addEventListener('pointermove', e => { if (!d) return; if (!(e.buttons & 1)) return end(); g.scrollLeft = d.s - (e.clientX - d.x); });
+    const end = () => { if (!d) return; d = null; g.style.scrollSnapType = ''; };
+    addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  });
+  // 굿즈 줄(사진을 다 보이게 담은 줄): 폰에서는 칸을 탭하면 확대, 다시 탭하거나 넘기면 원래대로
+  if (matchMedia('(hover: none)').matches) document.querySelectorAll('.g-roll--contain').forEach(g => {
+    let sx = 0;
+    g.addEventListener('pointerdown', e => { sx = e.clientX; });
+    g.addEventListener('click', e => {
+      if (Math.abs(e.clientX - sx) > 8) return;  // 끌어서 넘긴 경우는 탭이 아님
+      const c = e.target.closest('.g'); if (!c) return;
+      const on = !c.classList.contains('is-zoom');
+      g.querySelectorAll('.is-zoom').forEach(x => x.classList.remove('is-zoom'));
+      c.classList.toggle('is-zoom', on); zl = g.scrollLeft;
+    });
+    let zl = 0;  // 탭한 뒤 한 칸쯤 넘기면 확대 해제 (스냅으로 살짝 움직이는 건 무시)
+    g.addEventListener('scroll', () => { if (Math.abs(g.scrollLeft - zl) > 40) g.querySelectorAll('.is-zoom').forEach(x => x.classList.remove('is-zoom')); }, { passive: true });
+  });
   if (w.eggRoll && w.eggRoll.mode !== 'drop' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const g = document.querySelector('.g-roll--egg'), t = g.querySelector('.g-roll-track');
     const eggs = [...t.querySelectorAll('.er-e img')];
@@ -374,6 +397,24 @@
     const row = document.querySelector('.gallery-rest > .g-2');
     row.className = 'g-row g-3';
     row.innerHTML = ['g02', 'g03', 'g03b'].map((n, k) => `<figure class="g g-sq ph-light" data-slot="${n}"><span>0${k + 2} · 정사각</span></figure>`).join('');
+  }
+  // 05 살룸 정사각 세 칸: 달걀 표정에 맞춘 작은 움직임 (그림 위에 겹침, 좌표는 1200px 그림 기준 %)
+  if (w.eggFx) {
+    const heart = '<svg viewBox="0 0 24 22"><path d="M12 20.5C5 15.6 1.5 11.8 1.5 7.4 1.5 4.2 4 1.8 7 1.8c2 0 3.8 1.1 5 2.8 1.2-1.7 3-2.8 5-2.8 3 0 5.5 2.4 5.5 5.6 0 4.4-3.5 8.2-10.5 13.1z" fill="#FF7FA6" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+    const fx = {
+      sleep: '<i class="z z1">z</i><i class="z z2">z</i><i class="z z3">Z</i><i class="bub"></i>',
+      blush: '<i class="bl bl1"></i><i class="bl bl2"></i><i class="ln ln1"></i><i class="ln ln2"></i>',
+      hearts: [1, 2, 3, 4, 5].map(k => `<i class="ht ht${k}">${heart}</i>`).join(''),
+    };
+    Object.entries(w.eggFx).forEach(([slot, kind]) => {
+      const el = document.querySelector(`.gallery [data-slot="${slot}"]`);
+      if (el) { el.classList.add('egg-fx'); el.insertAdjacentHTML('beforeend', `<span class="sl-fx sl-${kind}" aria-hidden="true">${fx[kind]}</span>`); }
+    });
+    if ('IntersectionObserver' in window) {  // 폰(마우스 없는 화면): 화면에 반쯤 보이면 재생 · 창 크기를 바꿔도 그때그때 판단
+      const touch = matchMedia('(hover: none)');
+      const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-play', e.isIntersecting && touch.matches)), { threshold: .5 });
+      document.querySelectorAll('.egg-fx').forEach(el => io.observe(el));
+    }
   }
   // 작업별 추가 칸: 지정한 칸 앞에 새 칸을 끼움 (예: 05 살룸 패키지 목업 → 가이드 앞)
   (w.extraSlots || []).forEach(x => {
@@ -554,7 +595,7 @@
     const sec = document.createElement('section'); sec.className = 'cal'; sec.setAttribute('aria-label', `${w.title} ${c.title}`);
     sec.innerHTML = `<div class="cal-head"><span class="dp-pill">${c.title}</span><p class="cal-desc">${c.desc}</p></div>
       <div class="g-slider-wrap"><div class="g-slider g-slider-cal" tabindex="0" aria-label="달력 넘겨 보기 (드래그·가로 스크롤)">${Array.from({ length: c.n }, (_, k) =>
-        `<figure class="cal-pg"><img src="../../assets/work/${w.id}/cal/${String(k + 1).padStart(2, '0')}.jpg" alt="${w.title} ${c.title} ${months[k] || ''}" loading="lazy" decoding="async" draggable="false"></figure>`).join('')}</div>
+        `<figure class="cal-pg"><span class="cal-hang"><i class="cal-clip" aria-hidden="true"></i><img src="../../assets/work/${w.id}/cal/${String(k + 1).padStart(2, '0')}.jpg" alt="${w.title} ${c.title} ${months[k] || ''}" loading="lazy" decoding="async" draggable="false"></span></figure>`).join('')}</div>
       <button class="g-arrow g-prev" type="button" aria-label="이전 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="g-arrow g-next" type="button" aria-label="다음 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
     const rest = document.querySelector('.gallery-rest'); rest.insertBefore(sec, rest.querySelector(':scope > .related'));  // 숨겨 둔 '다른 작업' 빈칸 앞에

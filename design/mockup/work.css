@@ -8,7 +8,7 @@
   position: fixed; z-index: 40; top: 32px; left: 32px;
   display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
   background: #1F1F1F; color: #fff; font-size: 24px; line-height: 1;
-  box-shadow: 0 0 0 1.5px rgba(255,255,255,.55);   /* 어두운 배경에서도 보이게 얇은 흰 테두리 */
+  outline: 1.5px solid rgba(255,255,255,.55);   /* 어두운 배경에서도 보이게 얇은 흰 테두리 */
   transition: background .25s var(--ease), transform .35s var(--ease), opacity .3s var(--ease);
 }
 .back:hover { background: #333; transform: translateX(-3px); }
@@ -283,6 +283,14 @@
 @keyframes g-roll { to { transform: translateX(-50%); } }
 .g-roll--contain .g { background: #fff; }
 .g-roll--contain .slot-media { object-fit: contain; padding: 9%; box-sizing: border-box; background: #fff; }
+@media (hover: hover) {  /* 굿즈 줄: 마우스를 올린 칸만 확대 */
+  .g-roll--contain .g { overflow: hidden; }
+  .g-roll--contain .slot-media { transition: transform .6s var(--ease); }
+  .g-roll--contain .g:hover .slot-media { transform: scale(1.22); }
+}
+.g-roll--contain .g { overflow: hidden; }  /* 폰: 탭한 칸 확대 */
+.g-roll--contain .slot-media { transition: transform .6s var(--ease); }
+.g-roll--contain .g.is-zoom .slot-media { transform: scale(1.22); }
 @media (max-width: 760px) { .g-roll-track > .g { flex-basis: 72cqw; } .g-roll-track { animation-duration: 36s; } }
 /* 오브젝트 일러스트 띠 (04 아케이바이): 얇은 칸에 일러스트만 흘림 */
 .g-roll--obj .g-roll-track { gap: 10px; animation-duration: 38s; }
@@ -539,11 +547,66 @@
 .cal { margin-top: clamp(24px, 3vw, 48px); }
 .cal-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
 .cal-desc { margin: 0; font-size: 15px; color: #777; }
-.g-slider.g-slider-cal { grid-auto-columns: calc((100% - 30px) / 4); }
-.cal-pg { margin: 0; aspect-ratio: 368 / 510; background: #fff; border-radius: var(--radius); overflow: hidden; border: 3px solid #F6CFDD; box-sizing: border-box; }  /* 흰 바탕과 구분되는 연핑크 테두리 */
-.cal-pg img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.g-slider.g-slider-cal { gap: 24px; grid-auto-columns: calc((100% - 72px) / 4); }
+.cal-pg { position: relative; margin: 0; padding: 54px 0 18px; }   /* 줄에 집게로 걸린 달력 */
+.cal-pg::before { content: ''; position: absolute; top: 43px; left: -13px; right: -13px; height: 3px; border-radius: 2px;
+  background: repeating-linear-gradient(115deg, #D8BFA6 0 3px, #BFA084 3px 4.5px, #E6D2BD 4.5px 6px);
+  box-shadow: 0 1.5px 1.5px rgba(90, 60, 40, .18); } /* 꼬인 노끈 (옆 장과 이어짐) */
+.cal-hang { position: relative; display: block; transform-origin: 50% 0; rotate: -.8deg; transition: rotate .5s var(--ease); }
+.cal-pg:nth-child(even) .cal-hang { rotate: .7deg; }
+.cal-pg:nth-child(3n) .cal-hang { rotate: -.3deg; }
+@media (hover: hover) { .cal-pg:hover .cal-hang { animation: calSwing 1.4s var(--ease); } }
+@keyframes calSwing { 25% { rotate: 2deg; } 55% { rotate: -1.4deg; } 80% { rotate: .6deg; } }
+.cal-hang img { display: block; width: 100%; aspect-ratio: 369 / 510; object-fit: cover; user-select: none; background: #fff; border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(80, 40, 50, .12), 0 10px 22px -6px rgba(80, 40, 50, .22); }
+/* 핑크로 칠한 나무 빨래집게 (SVG) */
+.cal-clip { position: absolute; z-index: 2; top: -55px; left: 50%; translate: -50% 0; width: 24px; height: 65px;
+  background: url(../../assets/work/02/cal/clip.svg) center / contain no-repeat; filter: drop-shadow(1px 2px 1.5px rgba(110, 40, 70, .3)); }
+@media (prefers-reduced-motion: reduce) { .cal-pg:hover .cal-hang { animation: none; } }
 @media (max-width: 760px) {
   .g-slider.g-slider-cal { grid-auto-columns: 62%; }
   .cal-head { flex-direction: column; align-items: flex-start; gap: 10px; }
   .cal-desc { font-size: 13px; }
 }
+
+/* 05 살룸 정사각 세 칸: 올리면 살짝 확대 + 표정 움직임 (자기 · 볼터치 · 하트) */
+.egg-fx { overflow: hidden; }
+.egg-fx .slot-media { transition: transform .7s var(--ease); }
+.egg-fx:hover .slot-media, .egg-fx.is-play .slot-media { transform: scale(1.08); }
+.sl-fx { position: absolute; inset: 0; z-index: 2; pointer-events: none; container-type: size; transition: transform .7s var(--ease); }
+.egg-fx:hover .sl-fx, .egg-fx.is-play .sl-fx { transform: scale(1.08); }   /* 그림과 같이 커져서 위치가 어긋나지 않게 */
+.sl-fx i { position: absolute; display: block; opacity: 0; }
+.sl-fx svg { display: block; width: 100%; height: auto; }
+/* 자기: Z가 하나씩 떠오르고, 콧방울이 커졌다 작아짐 */
+.sl-sleep .z { left: 58%; top: 37%; font: 900 4.2cqw/1 "Pretendard Variable", sans-serif; color: #111; }
+.sl-sleep .z2 { font-size: 5.4cqw; } .sl-sleep .z3 { font-size: 6.8cqw; }
+.sl-sleep .bub { left: 54.2%; top: 45.4%; width: 3.4cqw; aspect-ratio: 1; border-radius: 50%; border: .45cqw solid #111; background: rgba(255,255,255,.75); transform-origin: 0 100%; }
+/* 볼터치: 양 볼이 발그레 + 부끄러운 빗금 */
+.sl-blush .bl { width: 4.6cqw; height: 2.4cqw; border-radius: 50%; background: #FF8FAE; filter: blur(.35cqw); }
+.sl-blush .bl1 { left: 37.6%; top: 50%; } .sl-blush .bl2 { left: 47.4%; top: 49.4%; }
+.sl-blush .ln { width: .45cqw; height: 2.2cqw; border-radius: 1cqw; background: #E2557F; rotate: 28deg; }
+.sl-blush .ln1 { left: 39.2%; top: 49.4%; } .sl-blush .ln2 { left: 49%; top: 48.8%; }
+/* 하트 뿅뿅: 오른쪽 위로 톡톡 튀어 오름 */
+.sl-hearts .ht { left: 61%; top: 44%; width: 5.2cqw; }
+.egg-fx:hover .z { animation: slZ 2.4s ease-out infinite; }
+.egg-fx:hover .bub { animation: slBub 2.4s ease-in-out infinite; }
+.egg-fx:hover .bl { animation: slBlush 1.8s ease-in-out infinite; }
+.egg-fx:hover .ln { animation: slLine 1.8s ease-in-out infinite; }
+.egg-fx:hover .ht { animation: slHeart 1.9s cubic-bezier(.2,.8,.3,1) infinite;
+}
+.egg-fx.is-play .z { animation: slZ 2.4s ease-out infinite; }
+.egg-fx.is-play .bub { animation: slBub 2.4s ease-in-out infinite; }
+.egg-fx.is-play .bl { animation: slBlush 1.8s ease-in-out infinite; }
+.egg-fx.is-play .ln { animation: slLine 1.8s ease-in-out infinite; }
+.egg-fx.is-play .ht { animation: slHeart 1.9s cubic-bezier(.2,.8,.3,1) infinite; }
+.sl-fx .z2 { animation-delay: .6s !important; } .sl-fx .z3 { animation-delay: 1.2s !important; }
+.sl-fx .ht2 { animation-delay: .38s !important; --hx: 9cqw; --hy: -14cqw; --hr: 18deg; }
+.sl-fx .ht3 { animation-delay: .76s !important; --hx: 2cqw; --hy: -17cqw; --hr: -14deg; }
+.sl-fx .ht4 { animation-delay: 1.14s !important; --hx: 12cqw; --hy: -6cqw; --hr: 26deg; }
+.sl-fx .ht5 { animation-delay: 1.52s !important; --hx: 6cqw; --hy: -20cqw; --hr: -6deg; }
+@keyframes slZ { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(6cqw, -11cqw) scale(1) rotate(-12deg); } }
+@keyframes slBub { 0%, 100% { opacity: 1; transform: scale(.35); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes slBlush { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: .95; transform: scale(1.08); } }
+@keyframes slLine { 0%, 100% { opacity: 0; } 35%, 70% { opacity: .9; } }
+@keyframes slHeart { 0% { opacity: 0; transform: translate(0, 0) scale(.2) rotate(0); } 18% { opacity: 1; transform: translate(calc(var(--hx, 5cqw) * .3), calc(var(--hy, -11cqw) * .3)) scale(1.15) rotate(calc(var(--hr, 10deg) * .5)); }
+  70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--hx, 5cqw), var(--hy, -11cqw)) scale(.85) rotate(var(--hr, 10deg)); } }
