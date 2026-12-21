@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700&family=Archivo:wdth,wght@125,700;125,800;125,900&family=Fredoka:wght@500;600;700&family=Cinzel:wght@400;600;700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="styles.css?v=12211215">
-<link rel="stylesheet" href="work.css?v=12211215">
+<link rel="stylesheet" href="styles.css?v=12212030">
+<link rel="stylesheet" href="work.css?v=12212030">
 <link rel="stylesheet" href="https://use.typekit.net/bgk8xdk.css"><!-- Adobe Fonts: Sui Generis (08 포르만) -->
 </head>
 <body class="work-page">
@@ -145,14 +145,14 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="work-data.js?v=12211215"></script>
-<script src="img-slots.js?v=12211215"></script>
-<script src="reel.js?v=12211215"></script>
-<script src="guide.js?v=12211215"></script>
-<script src="artist.js?v=12211215"></script>
-<script src="pooh-motion.js?v=12211215"></script>
-<script src="samure-fx.js?v=12211215"></script>
-<script src="logo-motion.js?v=12211215"></script>
+<script src="work-data.js?v=12212030"></script>
+<script src="img-slots.js?v=12212030"></script>
+<script src="reel.js?v=12212030"></script>
+<script src="guide.js?v=12212030"></script>
+<script src="artist.js?v=12212030"></script>
+<script src="pooh-motion.js?v=12212030"></script>
+<script src="samure-fx.js?v=12212030"></script>
+<script src="logo-motion.js?v=12212030"></script>
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const id = new URLSearchParams(location.search).get('id') || '01';
@@ -260,7 +260,7 @@
     const g = document.querySelector('.g-roll'), t = g.querySelector('.g-roll-track');
     g.classList.add('g-roll--obj');
     if (w.objRoll.bg) g.style.setProperty('--obj-bg', w.objRoll.bg);
-    t.innerHTML = w.objRoll.icons.map(n => `<figure class="g g-obj" data-slot="obj"><img src="../../assets/work/${w.id}/objects/ic-${n}.png?v=12211215" alt="" decoding="async"></figure>`).join('');
+    t.innerHTML = w.objRoll.icons.map(n => `<figure class="g g-obj" data-slot="obj"><img src="../../assets/work/${w.id}/objects/ic-${n}.png?v=12212030" alt="" decoding="async"></figure>`).join('');
     g.setAttribute('aria-label', `${w.title} 패키지 오브젝트 일러스트 ${w.objRoll.icons.length}종 (자동으로 흐름)`);
   }
   // 05 살룸: 워드마크 사이로 달걀이 굴러가는 띠 · 스크롤 속도·방향에 반응(빨리 내리면 빨리, 올리면 거꾸로) · 손가락/마우스로 밀 수도 있음
