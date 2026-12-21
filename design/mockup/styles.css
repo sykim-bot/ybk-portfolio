@@ -49,6 +49,8 @@ h1, h2, p, dl, dd { margin: 0; }
   font-size: 32px; line-height: 1; letter-spacing: -0.035em;
   color: #fff; mix-blend-mode: difference;   /* this.design: 어떤 사진 위에서도 보이게 */
 }
+.site-header .logo { position: relative; }
+.logo-snow { position: absolute; pointer-events: none; }  /* 로고에 내리는 눈 (logo-snow.js) */
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .pill, .pill-round {
   display: inline-flex; align-items: center; justify-content: center;
