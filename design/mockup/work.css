@@ -504,7 +504,7 @@
   .g-roll--egg .g-roll-track > [aria-hidden="true"] { display: block; }
 }
 /* "다른 작업"을 숨기는 동안 마지막 사진 아래에 흰 여백을 넉넉히 남김 */
-.related[hidden] { display: block !important; visibility: hidden; height: clamp(200px, 30vh, 360px); padding: 0; overflow: hidden; }
+.related[hidden] { display: block !important; visibility: hidden; height: clamp(56px, 8vh, 110px); padding: 0; overflow: hidden; }
 
 /* 로고 점프 칸 (심플리프 03): 레퍼처럼 바탕 반전 + 로고가 크게 튀어오르며 글자마다 들썩 */
 .lj { margin: 0; position: relative; background: var(--lj-bg); container-type: size; overflow: hidden; cursor: pointer; animation: none; }
