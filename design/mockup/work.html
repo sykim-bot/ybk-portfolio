@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700&family=Archivo:wdth,wght@125,700;125,800;125,900&family=Fredoka:wght@500;600;700&family=Cinzel:wght@400;600;700&family=Instrument+Serif:ital@1&family=DM+Serif+Display:ital@1&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="styles.css?v=12210054">
-<link rel="stylesheet" href="work.css?v=12210054">
+<link rel="stylesheet" href="styles.css?v=12211137">
+<link rel="stylesheet" href="work.css?v=12211137">
 <link rel="stylesheet" href="https://use.typekit.net/bgk8xdk.css"><!-- Adobe Fonts: Sui Generis (08 포르만) -->
 </head>
 <body class="work-page">
@@ -20,6 +20,18 @@
 
 
 <a class="back" href="index.html#work" aria-label="작업 목록으로 돌아가기"><span aria-hidden="true">←</span></a>
+<script>
+(() => {  // 돌아가기 버튼: 아래로 스크롤하면 숨기고, 위로 올리거나 맨 위면 다시 보이기
+  const b = document.querySelector('.back'); let y = scrollY;
+  addEventListener('scroll', () => {
+    const n = scrollY, d = n - y;
+    if (n < 80) b.classList.remove('is-hidden');
+    else if (d > 6) b.classList.add('is-hidden');
+    else if (d < -6) b.classList.remove('is-hidden');
+    if (Math.abs(d) > 6 || n < 80) y = n;
+  }, { passive: true });
+})();
+</script>
 
 <main>
   <div class="stage">
@@ -133,14 +145,14 @@
   <p><a href="https://ybkcorp.com/">YBK corp. ↗</a> <a href="https://akei.shop/"><i class="akei-mark" role="img" aria-label="AKEI"></i> SHOP ↗</a></p>
 </footer>
 
-<script src="work-data.js?v=12210054"></script>
-<script src="img-slots.js?v=12210054"></script>
-<script src="reel.js?v=12210054"></script>
-<script src="guide.js?v=12210054"></script>
-<script src="artist.js?v=12210054"></script>
-<script src="pooh-motion.js?v=12210054"></script>
-<script src="samure-fx.js?v=12210054"></script>
-<script src="logo-motion.js?v=12210054"></script>
+<script src="work-data.js?v=12211137"></script>
+<script src="img-slots.js?v=12211137"></script>
+<script src="reel.js?v=12211137"></script>
+<script src="guide.js?v=12211137"></script>
+<script src="artist.js?v=12211137"></script>
+<script src="pooh-motion.js?v=12211137"></script>
+<script src="samure-fx.js?v=12211137"></script>
+<script src="logo-motion.js?v=12211137"></script>
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const id = new URLSearchParams(location.search).get('id') || '01';
@@ -552,9 +564,17 @@
   document.querySelectorAll('.g-slider-wrap').forEach(wrap => {
     const slider = wrap.querySelector('.g-slider');
     let down = null;
-    slider.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = { x: e.clientX, s: slider.scrollLeft }; slider.classList.add('is-drag'); });
-    addEventListener('pointermove', e => { if (down) slider.scrollLeft = down.s - (e.clientX - down.x); });
-    addEventListener('pointerup', () => { down = null; slider.classList.remove('is-drag'); });
+    // 사진을 브라우저가 따로 끌어 가지 않게 (끌기가 중간에 끊기던 문제)
+    slider.addEventListener('dragstart', e => e.preventDefault());
+    slider.querySelectorAll('img').forEach(i => { i.draggable = false; });
+    const release = () => { down = null; slider.classList.remove('is-drag'); };
+    slider.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; e.preventDefault(); down = { x: e.clientX, s: slider.scrollLeft }; slider.classList.add('is-drag'); });
+    addEventListener('pointermove', e => {
+      if (!down) return;
+      if (!(e.buttons & 1)) return release();   // 버튼을 놓았는데 pointerup을 못 받은 경우: 더 이상 따라가지 않음
+      slider.scrollLeft = down.s - (e.clientX - down.x);
+    });
+    addEventListener('pointerup', release); addEventListener('pointercancel', release); addEventListener('blur', release);
     const prev = wrap.querySelector('.g-prev'), next = wrap.querySelector('.g-next');
     const step = () => slider.firstElementChild.getBoundingClientRect().width + 10;
     prev.addEventListener('click', () => slider.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));

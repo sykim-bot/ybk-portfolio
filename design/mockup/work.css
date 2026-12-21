@@ -8,9 +8,13 @@
   position: fixed; z-index: 40; top: 32px; left: 32px;
   display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
   background: #1F1F1F; color: #fff; font-size: 24px; line-height: 1;
-  transition: background .25s var(--ease), transform .35s var(--ease);
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,.55);   /* 어두운 배경에서도 보이게 얇은 흰 테두리 */
+  transition: background .25s var(--ease), transform .35s var(--ease), opacity .3s var(--ease);
 }
 .back:hover { background: #333; transform: translateX(-3px); }
+/* 아래로 스크롤하면 숨김, 위로 올리면 다시 */
+.back.is-hidden { opacity: 0; transform: translateY(-120%); pointer-events: none; }
+.back:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
 
 /* 페이지 전환 막 */
 .curtain {

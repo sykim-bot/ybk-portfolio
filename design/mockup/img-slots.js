@@ -8,7 +8,19 @@
   // 윈도우 '애니메이션 효과 끄기'(동작 줄이기) 설정이어도 작업 영상은 재생 (소리 없는 짧은 루프라 그대로 보여줌)
   const reduce = false;
 
-  const tryImage = url => new Promise(res => { const i = new Image(); i.onload = () => res(url); i.onerror = () => res(null); i.src = url; });
+  // 파일이 없으면(404) 다음 확장자로, 서버가 잠깐 실패하면(503 등) 조금 뒤 다시 시도
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const loadOnce = url => new Promise(res => { const i = new Image(); i.onload = () => res(true); i.onerror = () => res(false); i.src = url; });
+  const isMissing = async url => { try { const r = await fetch(url, { method: 'HEAD', cache: 'no-store' }); return r.status === 404 || r.status === 410; } catch (_) { return false; } };
+  async function tryImage(url) {
+    for (let n = 0; n < 3; n++) {
+      if (n) await wait(700 * n);
+      const u = n ? `${url}${url.includes('?') ? '&' : '?'}r=${n}` : url;
+      if (await loadOnce(u)) return u;
+      if (await isMissing(url)) return null;
+    }
+    return null;
+  }
   async function findImage(id, slot) { for (const e of EXT) { const u = await tryImage(`${BASE}${id}/${slot}.${e}`); if (u) return u; } return null; }
   async function findVideo(id, slot) {
     const v = `${BASE}${id}/${slot}.mp4`;
@@ -20,6 +32,16 @@
     const v = en.target;
     if (en.isIntersecting && !reduce) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
   }), { threshold: 0.15 }) : null;
+
+  // 페이지에 직접 넣은 사진(가이드·롤 등)도 잠깐 실패하면 두 번까지 다시 불러오기
+  document.addEventListener('error', e => {
+    const im = e.target;
+    if (!(im instanceof HTMLImageElement) || !im.getAttribute('src')) return;
+    const n = +(im.dataset.retry || 0); if (n >= 2) return;
+    im.dataset.retry = n + 1;
+    const src = im.getAttribute('src').replace(/[?&]r=\d+$/, '');
+    setTimeout(() => { im.src = `${src}${src.includes('?') ? '&' : '?'}r=${n + 1}`; }, 700 * (n + 1));
+  }, true);
 
   window.fillSlot = async function (el, id, slot, alt) {
     const [img, vid] = await Promise.all([findImage(id, slot), findVideo(id, slot)]);
